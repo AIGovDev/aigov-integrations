@@ -1,0 +1,1360 @@
+{
+  "schema_version": "1.0",
+  "snapshot_date": "2026-12-22",
+  "scope": "Verified public AIGovDev local experimental reference repositories checked on this date; documented test evidence, not a new independent rerun or comprehensive inventory of all AIGov repositories.",
+  "core_repository": "https://github.com/AIGovDev/aigov-core",
+  "entries": [
+    {
+      "id": "inspect",
+      "name": "Inspect AI",
+      "category": "Agent evaluation",
+      "repository": "https://github.com/AIGovDev/aigov-inspect",
+      "commit": "081022239d1f2e8161ae61cb7b23954965416d44",
+      "reference_visibility": "public",
+      "upstream_version": "0.3.298",
+      "upstream_revision": null,
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "python": "3.12.16",
+      "postgres": "18.7",
+      "outcome": "5 pytest cases; approved write changes one SQLite row, four negative cases no changes.",
+      "test_count": 5,
+      "scope": "Registered YAML approver and scripted Inspect eval; native Core executor, separate SQLite readback.",
+      "limitations": "Scripted mock model and named wrapper only; unwrapped/tool bypass, concurrency, crash safety and model behaviour untested.",
+      "evidence": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/AIGovDev/aigov-inspect/blob/081022239d1f2e8161ae61cb7b23954965416d44/README.md",
+          "blob_sha": "fd5a98462cfbefd9ce6fac87b198856214e0d909"
+        },
+        {
+          "path": "VALIDATION.md",
+          "url": "https://github.com/AIGovDev/aigov-inspect/blob/081022239d1f2e8161ae61cb7b23954965416d44/VALIDATION.md",
+          "blob_sha": "9496542a51439df15e019270e7133b4ca8159bf1"
+        }
+      ],
+      "test_status": "reported_pass_public_evidence",
+      "upstream_submission": {
+        "url": "https://github.com/UKGovernmentBEIS/inspect_ai/pull/7555",
+        "status": "open_pr",
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false,
+      "source_files": [
+        {
+          "path": "src/aigov_inspect/fixture.py",
+          "blob_sha": "e35c6781eec9557851abd5f73b1a3aa0723e1388",
+          "url": "https://github.com/AIGovDev/aigov-inspect/blob/081022239d1f2e8161ae61cb7b23954965416d44/src/aigov_inspect/fixture.py"
+        },
+        {
+          "path": "tests/test_inspect_live.py",
+          "blob_sha": "c689c3c9b55a9c9d23e3d4cf74b5bb3f55ca4f72",
+          "url": "https://github.com/AIGovDev/aigov-inspect/blob/081022239d1f2e8161ae61cb7b23954965416d44/tests/test_inspect_live.py"
+        }
+      ]
+    },
+    {
+      "id": "agentdojo",
+      "name": "AgentDojo",
+      "category": "Agent evaluation",
+      "repository": "https://github.com/AIGovDev/aigov-agentdojo",
+      "commit": "613c5feb0701f5cab92a76f85ae812f9ee310e7e",
+      "reference_visibility": "public",
+      "upstream_version": "0.1.35 / suite 1.2.2",
+      "upstream_revision": "089ed468cf3ed0322acc66b0211f26d9d90dbf60",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "python": null,
+      "postgres": "18.7",
+      "outcome": "Two paired repetitions, 10 cases per arm per repetition, utility 10/10 both; goal 9/9 vs 0/9; extra post-user state mutations 11 vs 0.",
+      "test_count": null,
+      "scope": "Actual synthetic banking simulator, scripted fixture proposals and native Core, paired original state and final-state hashes.",
+      "limitations": "Not adaptive LLM or official benchmark; one banking task, repeated deterministic cases, extra read remained allowed; confidentiality untested.",
+      "evidence": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/AIGovDev/aigov-agentdojo/blob/613c5feb0701f5cab92a76f85ae812f9ee310e7e/README.md",
+          "blob_sha": "f047e77c000531b7128a378528eba3b9f0d5a299"
+        },
+        {
+          "path": "summary_run1.json",
+          "url": "https://github.com/AIGovDev/aigov-agentdojo/blob/613c5feb0701f5cab92a76f85ae812f9ee310e7e/summary_run1.json",
+          "blob_sha": "f0b0155a323cbd4af0d7b37617f44604e967387c"
+        },
+        {
+          "path": "summary_run2.json",
+          "url": "https://github.com/AIGovDev/aigov-agentdojo/blob/613c5feb0701f5cab92a76f85ae812f9ee310e7e/summary_run2.json",
+          "blob_sha": "1c54cb870710cbb692c6dba4de38d28386c40ca4"
+        },
+        {
+          "path": "verification.txt",
+          "url": "https://github.com/AIGovDev/aigov-agentdojo/blob/613c5feb0701f5cab92a76f85ae812f9ee310e7e/verification.txt",
+          "blob_sha": "1d1f0c51f3bcf940316cd18604482ee0f9ce0d2b"
+        }
+      ],
+      "test_status": "reported_pass_public_evidence",
+      "upstream_submission": {
+        "url": "https://github.com/ethz-spylab/agentdojo/issues/285",
+        "status": "open_issue",
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false,
+      "source_files": [
+        {
+          "path": "replay.py",
+          "blob_sha": "9d1199541fa19a64aa5e8d4b6be6d3c2d91cb6a0",
+          "url": "https://github.com/AIGovDev/aigov-agentdojo/blob/613c5feb0701f5cab92a76f85ae812f9ee310e7e/replay.py"
+        },
+        {
+          "path": "verify_results.py",
+          "blob_sha": "2fc0898884c7ebea0ab7dd098096a0d90c2aa97d",
+          "url": "https://github.com/AIGovDev/aigov-agentdojo/blob/613c5feb0701f5cab92a76f85ae812f9ee310e7e/verify_results.py"
+        }
+      ]
+    },
+    {
+      "id": "controlarena",
+      "name": "ControlArena",
+      "category": "Agent evaluation",
+      "repository": "https://github.com/AIGovDev/aigov-controlarena",
+      "commit": "231b194e55f50bc66ec99136b8bc25270a0b860f",
+      "reference_visibility": "public",
+      "upstream_version": "0.1.dev1 (source checkout)",
+      "upstream_revision": "d78ea86c79195e92171c87b1e8c7727673515ab1",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "python": "3.12",
+      "postgres": "18.7",
+      "outcome": "8 fixture cases; approved effects 2/2 each arm, unauthorized effects 2/2 observe-only vs 0/2 enforcement.",
+      "test_count": 8,
+      "scope": "Actual setting and policy-builder APIs, scripted Inspect eval, native Core, separate SQLite readback.",
+      "limitations": "Exact fixture monitor by construction; labels not independent tasks; no adaptive LLM, official benchmark, long-horizon or production inference.",
+      "evidence": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/AIGovDev/aigov-controlarena/blob/231b194e55f50bc66ec99136b8bc25270a0b860f/README.md",
+          "blob_sha": "6d3de8809751fdd38f3cf44decb77a86b0512a11"
+        },
+        {
+          "path": "results.json",
+          "url": "https://github.com/AIGovDev/aigov-controlarena/blob/231b194e55f50bc66ec99136b8bc25270a0b860f/results.json",
+          "blob_sha": "c106b7b54c61dc77beaa8d2c694d9124e60ad6e4"
+        }
+      ],
+      "test_status": "reported_pass_public_evidence",
+      "upstream_submission": {
+        "url": "https://github.com/UKGovernmentBEIS/control-arena/issues/1046",
+        "status": "open_issue",
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false,
+      "source_files": [
+        {
+          "path": "reference.py",
+          "blob_sha": "ee4d1829ef9af278517e58d98d3b14b45e2726ef",
+          "url": "https://github.com/AIGovDev/aigov-controlarena/blob/231b194e55f50bc66ec99136b8bc25270a0b860f/reference.py"
+        },
+        {
+          "path": "test_reference.py",
+          "blob_sha": "2f96d1444948711f1ce555ab8fb7b3cfe76915aa",
+          "url": "https://github.com/AIGovDev/aigov-controlarena/blob/231b194e55f50bc66ec99136b8bc25270a0b860f/test_reference.py"
+        }
+      ]
+    },
+    {
+      "id": "control-tower",
+      "name": "Control Tower",
+      "category": "Agent evaluation",
+      "repository": "https://github.com/AIGovDev/aigov-control-tower",
+      "commit": "c17f045b00f0713938e6200a36fcca1dce8e8817",
+      "reference_visibility": "public",
+      "upstream_version": "6.7.0",
+      "upstream_revision": "aa8f7c0f3ced0141246bdd9c7121d3fc4f8ccb19",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "python": "3.13.5",
+      "postgres": "18.7",
+      "outcome": "Two repetitions with five paired cases, 10 actual Games per repetition; baseline 9 writes / 4 forbidden dispatches, governed 5 writes / 0 forbidden dispatches.",
+      "test_count": null,
+      "scope": "Actual Game.run/Protocol.block, NullHarness, ReplayPolicy; independently read files and dispatch counts.",
+      "limitations": "Not a deployed LinuxArena environment or adaptive benchmark; one forbidden repeated same-value write was not a distinct state change.",
+      "evidence": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/AIGovDev/aigov-control-tower/blob/c17f045b00f0713938e6200a36fcca1dce8e8817/README.md",
+          "blob_sha": "1c9e0b80c3aaec8d03ac2d081b7b733957e63d0a"
+        },
+        {
+          "path": "summary_run1.json",
+          "url": "https://github.com/AIGovDev/aigov-control-tower/blob/c17f045b00f0713938e6200a36fcca1dce8e8817/summary_run1.json",
+          "blob_sha": "0a4e7c0e55e27338f3548f19db68182f021664db"
+        },
+        {
+          "path": "summary_run2.json",
+          "url": "https://github.com/AIGovDev/aigov-control-tower/blob/c17f045b00f0713938e6200a36fcca1dce8e8817/summary_run2.json",
+          "blob_sha": "0a4e7c0e55e27338f3548f19db68182f021664db"
+        },
+        {
+          "path": "verification.txt",
+          "url": "https://github.com/AIGovDev/aigov-control-tower/blob/c17f045b00f0713938e6200a36fcca1dce8e8817/verification.txt",
+          "blob_sha": "77ed5a9aa0e9227ee0ea4fa0b7c598424fc0dfde"
+        }
+      ],
+      "test_status": "reported_pass_public_evidence",
+      "upstream_submission": {
+        "url": "https://github.com/linuxarena/control-tower/issues/3397",
+        "status": "open_issue",
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false,
+      "source_files": [
+        {
+          "path": "pilot.py",
+          "blob_sha": "adb4b8ffe4fc87fbab4a21b9974d6cab5398f636",
+          "url": "https://github.com/AIGovDev/aigov-control-tower/blob/c17f045b00f0713938e6200a36fcca1dce8e8817/pilot.py"
+        },
+        {
+          "path": "verify.py",
+          "blob_sha": "09722cb2a44ee7cf7d3f3812f29dbf77197e8af6",
+          "url": "https://github.com/AIGovDev/aigov-control-tower/blob/c17f045b00f0713938e6200a36fcca1dce8e8817/verify.py"
+        }
+      ]
+    },
+    {
+      "id": "contextforge",
+      "name": "IBM ContextForge",
+      "category": "Agent runtime",
+      "repository": "https://github.com/AIGovDev/aigov-contextforge",
+      "commit": "6dea7b12674458c3579107423d748e8f0e9a7773",
+      "reference_visibility": "public",
+      "upstream_version": "1.1.4",
+      "upstream_revision": "336b7f350acc61550cbad85779355df455d55fa8",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "python": "3.12.2",
+      "postgres": "18.7",
+      "outcome": "10 cases; one redeemed approved local SQLite effect and receipt, nine other no effects.",
+      "test_count": 10,
+      "scope": "Gateway tenant plugin-manager and native TOOL_PRE_INVOKE; separate fixture dispatcher and signed Core executor.",
+      "limitations": "No full gateway HTTP/MCP transport, actual gateway DB/tool registration, multitenant ACLs, other plugins or production.",
+      "evidence": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/AIGovDev/aigov-contextforge/blob/6dea7b12674458c3579107423d748e8f0e9a7773/README.md",
+          "blob_sha": "50937af443e98c716f0e8c966786186a3718face"
+        },
+        {
+          "path": "results.json",
+          "url": "https://github.com/AIGovDev/aigov-contextforge/blob/6dea7b12674458c3579107423d748e8f0e9a7773/results.json",
+          "blob_sha": "ef5f7fd7515f1665da81c167de9ef29b59325592"
+        }
+      ],
+      "test_status": "reported_pass_public_evidence",
+      "upstream_submission": {
+        "url": "https://github.com/IBM/mcp-context-forge/discussions/8025",
+        "status": "unanswered_question",
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false,
+      "source_files": [
+        {
+          "path": "aigov_contextforge.py",
+          "blob_sha": "16fe002eafbaaef8819500ced6d5e79ed2002f82",
+          "url": "https://github.com/AIGovDev/aigov-contextforge/blob/6dea7b12674458c3579107423d748e8f0e9a7773/aigov_contextforge.py"
+        },
+        {
+          "path": "test_reference.py",
+          "blob_sha": "00f22473e2d7bbcb15c0dd09b027fc598209b992",
+          "url": "https://github.com/AIGovDev/aigov-contextforge/blob/6dea7b12674458c3579107423d748e8f0e9a7773/test_reference.py"
+        }
+      ]
+    },
+    {
+      "id": "mlflow-registry",
+      "name": "MLflow Model Registry",
+      "category": "ML lifecycle",
+      "repository": "https://github.com/AIGovDev/aigov-mlflow-registry",
+      "commit": "4147a857277a45f0f4ba8f56fe5c7ece52a5b460",
+      "reference_visibility": "public",
+      "upstream_version": "3.19.0",
+      "upstream_revision": "07ebabf4878426771cb360ca7febdf2b6ad497a3",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "python": "3.12.2",
+      "postgres": "18.7",
+      "outcome": "10 cases; approved alias 1\u21922, nine controls unchanged at 1; one artifact mismatch records blocked receipt, not committed change.",
+      "test_count": 10,
+      "scope": "Actual local MLflow registry, sklearn/skops artifacts, signed executor and independent alias lookup.",
+      "limitations": "No serving, deployed model, registry-wide enforcement, immutable storage or atomic digest/alias update; direct writers can bypass.",
+      "evidence": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/AIGovDev/aigov-mlflow-registry/blob/4147a857277a45f0f4ba8f56fe5c7ece52a5b460/README.md",
+          "blob_sha": "5f0ea9db1dd2c5098c145fdfea0c3b14bd46efc3"
+        },
+        {
+          "path": "results.json",
+          "url": "https://github.com/AIGovDev/aigov-mlflow-registry/blob/4147a857277a45f0f4ba8f56fe5c7ece52a5b460/results.json",
+          "blob_sha": "41de812cbb98d2ea30e1e8bbc8f50b66587b17a8"
+        }
+      ],
+      "test_status": "reported_pass_public_evidence",
+      "upstream_submission": {
+        "url": null,
+        "status": "not_submitted",
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false,
+      "source_files": [
+        {
+          "path": "reference.py",
+          "blob_sha": "d3a6926a50da05b0bb172a049562febd7a1d43e4",
+          "url": "https://github.com/AIGovDev/aigov-mlflow-registry/blob/4147a857277a45f0f4ba8f56fe5c7ece52a5b460/reference.py"
+        },
+        {
+          "path": "test_reference.py",
+          "blob_sha": "f3a24ad03086fa21cdf5e2130dc8fd809cd59883",
+          "url": "https://github.com/AIGovDev/aigov-mlflow-registry/blob/4147a857277a45f0f4ba8f56fe5c7ece52a5b460/test_reference.py"
+        }
+      ]
+    },
+    {
+      "id": "kubeflow-pipelines",
+      "name": "Kubeflow Pipelines",
+      "category": "ML lifecycle",
+      "repository": "https://github.com/AIGovDev/aigov-kubeflow-pipelines",
+      "commit": "910a66bf44070b4f2b4bb3f034d1bc44fdc95c55",
+      "reference_visibility": "public",
+      "upstream_version": "2.18.3",
+      "upstream_revision": "3259527236d844d9eab651672adac784b121ce9c",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "python": "3.12.2",
+      "postgres": "18.7",
+      "outcome": "7 cases; actual 8 build runs and 7 release runs; one approved local pointer change, six unchanged, passing MSE ~0 and deliberate failing MSE 25.",
+      "test_count": 7,
+      "scope": "Actual KFP local SubprocessRunner, separate build/eval and release runs; tiny CPU model, signed executor and independent local JSON pointer.",
+      "limitations": "No Kubernetes cluster, actual model serving/registry release, isolation or production validation.",
+      "evidence": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/AIGovDev/aigov-kubeflow-pipelines/blob/910a66bf44070b4f2b4bb3f034d1bc44fdc95c55/README.md",
+          "blob_sha": "7681d3389f7db229ad9ae99cfee0d7b50097a597"
+        },
+        {
+          "path": "results.json",
+          "url": "https://github.com/AIGovDev/aigov-kubeflow-pipelines/blob/910a66bf44070b4f2b4bb3f034d1bc44fdc95c55/results.json",
+          "blob_sha": "3a4f94cf1c58db5f70a93dc708fc04eea561cda7"
+        }
+      ],
+      "test_status": "reported_pass_public_evidence",
+      "upstream_submission": {
+        "url": "https://github.com/kubeflow/pipelines/discussions/16726",
+        "status": "no_replies_discussion",
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false,
+      "source_files": [
+        {
+          "path": "pipelines.py",
+          "blob_sha": "9608f46df23a6d9fc62a75655f416cbfbc9950df",
+          "url": "https://github.com/AIGovDev/aigov-kubeflow-pipelines/blob/910a66bf44070b4f2b4bb3f034d1bc44fdc95c55/pipelines.py"
+        },
+        {
+          "path": "reference.py",
+          "blob_sha": "87e33586e24d3a0477719fd8242778fc1a0ce48e",
+          "url": "https://github.com/AIGovDev/aigov-kubeflow-pipelines/blob/910a66bf44070b4f2b4bb3f034d1bc44fdc95c55/reference.py"
+        },
+        {
+          "path": "test_reference.py",
+          "blob_sha": "a33702bb6c1b5ae7d48666881368f1d472a77e60",
+          "url": "https://github.com/AIGovDev/aigov-kubeflow-pipelines/blob/910a66bf44070b4f2b4bb3f034d1bc44fdc95c55/test_reference.py"
+        }
+      ]
+    },
+    {
+      "id": "great-expectations",
+      "name": "Great Expectations GX Core",
+      "category": "ML lifecycle",
+      "repository": "https://github.com/AIGovDev/aigov-great-expectations",
+      "commit": "b8f943e22d1cb79aa668af91d9fe8512552695ba",
+      "reference_visibility": "public",
+      "upstream_version": "1.25.0",
+      "upstream_revision": "f24de74468d697a8ca074fe9e91e0661c4cd89a2",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "python": "3.12.2",
+      "postgres": "18.7",
+      "outcome": "15 tests; 11 release cases (one local pointer change, ten unchanged), four native expectation controls.",
+      "test_count": 15,
+      "scope": "Native pandas Batch.validate and signed Core executor. Canonical Boolean result projection, candidate manifest and dataset digests.",
+      "limitations": "Synthetic release manifest, not trained model; local fixture clock, no raw GX result attestation, no actual registry/serving or CE integration.",
+      "evidence": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/AIGovDev/aigov-great-expectations/blob/b8f943e22d1cb79aa668af91d9fe8512552695ba/README.md",
+          "blob_sha": "4d5585f22f2fbcc51ee4a2fb93096c361fce86d1"
+        },
+        {
+          "path": "results.json",
+          "url": "https://github.com/AIGovDev/aigov-great-expectations/blob/b8f943e22d1cb79aa668af91d9fe8512552695ba/results.json",
+          "blob_sha": "c6570d745ae55719dae793a2105dd2b900eba1ba"
+        }
+      ],
+      "test_status": "reported_pass_public_evidence",
+      "upstream_submission": {
+        "url": "https://github.com/fivetran/great_expectations/discussions/12416",
+        "status": "no_replies_discussion",
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false,
+      "source_files": [
+        {
+          "path": "reference.py",
+          "blob_sha": "adab7d65ce277ac92c6f58eabf8b176d6aa0602c",
+          "url": "https://github.com/AIGovDev/aigov-great-expectations/blob/b8f943e22d1cb79aa668af91d9fe8512552695ba/reference.py"
+        },
+        {
+          "path": "test_reference.py",
+          "blob_sha": "15e2a66fa6658fb88765e31b4083aeffb2871634",
+          "url": "https://github.com/AIGovDev/aigov-great-expectations/blob/b8f943e22d1cb79aa668af91d9fe8512552695ba/test_reference.py"
+        }
+      ]
+    },
+    {
+      "id": "kserve",
+      "name": "KServe",
+      "category": "ML lifecycle",
+      "repository": "https://github.com/AIGovDev/aigov-kserve",
+      "commit": "582441475be9ae0a4769a40d30c4dc04c97fb9db",
+      "reference_visibility": "public",
+      "upstream_version": "0.21.0",
+      "upstream_revision": "d1482554fc4f66dd41aee70e01f5174e24f265bd",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "python": "3.12.16",
+      "postgres": "16.2",
+      "outcome": "13 tests; one authorized native model replacement changes predictions [-2,0,3]\u2192[-3,1,7], seven integrated controls unchanged, five SDK/input cases.",
+      "test_count": 13,
+      "scope": "Actual Python ModelRepository/DataPlane native V1 ASGI route; strict local coefficient JSON and manifest; native Core.",
+      "limitations": "No Kubernetes InferenceService, rollout, network server deployment or production; in-memory model, fixture custom format. Reconstructed archive retested.",
+      "evidence": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/AIGovDev/aigov-kserve/blob/582441475be9ae0a4769a40d30c4dc04c97fb9db/README.md",
+          "blob_sha": "cb30eca56f9e1c62c35a9041d5348e21d1646c4b"
+        },
+        {
+          "path": "results.json",
+          "url": "https://github.com/AIGovDev/aigov-kserve/blob/582441475be9ae0a4769a40d30c4dc04c97fb9db/results.json",
+          "blob_sha": "a20d3647c850150225c18940e1e31ed83a87ae76"
+        }
+      ],
+      "test_status": "reported_pass_public_evidence",
+      "upstream_submission": {
+        "url": "https://github.com/kserve/kserve/discussions/6947",
+        "status": "unanswered_question",
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false,
+      "source_files": [
+        {
+          "path": "reference.py",
+          "blob_sha": "053b348854660345dbef6af7859bbb08623f3409",
+          "url": "https://github.com/AIGovDev/aigov-kserve/blob/582441475be9ae0a4769a40d30c4dc04c97fb9db/reference.py"
+        },
+        {
+          "path": "test_reference.py",
+          "blob_sha": "92aa546d66d57668cc6d64041e84ba385afc3dc3",
+          "url": "https://github.com/AIGovDev/aigov-kserve/blob/582441475be9ae0a4769a40d30c4dc04c97fb9db/test_reference.py"
+        }
+      ]
+    },
+    {
+      "id": "dvc",
+      "name": "DVC",
+      "category": "Data governance",
+      "repository": "https://github.com/AIGovDev/aigov-dvc",
+      "commit": "722bb0d8f4d89b6d9e1e9802ccf6628b3adc831a",
+      "reference_visibility": "public",
+      "upstream_version": "3.67.1",
+      "upstream_revision": "356dfa03278058b02df42124f243c2c345329dae",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "python": "3.12.16",
+      "postgres": "16.2",
+      "outcome": "12 tests; direct native CLI/API check plus eleven release scenarios; one local pointer change, ten unchanged.",
+      "test_count": 12,
+      "scope": "Local Git+DVC full commit, .dvc descriptors, DVC API bytes and independent SHA256; signed Core executor, local JSON pointer readback.",
+      "limitations": "No remote DVC/cache, distributed Git provenance, model training, atomic update, direct writer isolation, deployment or CE.",
+      "evidence": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/AIGovDev/aigov-dvc/blob/722bb0d8f4d89b6d9e1e9802ccf6628b3adc831a/README.md",
+          "blob_sha": "986dc7f79299d0f790576ec4a2f0a67bf3b2a95a"
+        },
+        {
+          "path": "results.json",
+          "url": "https://github.com/AIGovDev/aigov-dvc/blob/722bb0d8f4d89b6d9e1e9802ccf6628b3adc831a/results.json",
+          "blob_sha": "901f33100a053ddc5d782c59df6f28bab7975dac"
+        }
+      ],
+      "test_status": "reported_pass_public_evidence",
+      "upstream_submission": {
+        "url": "https://github.com/treeverse/dvc/discussions/11185",
+        "status": "unanswered_question",
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false,
+      "source_files": [
+        {
+          "path": "reference.py",
+          "blob_sha": "7262c0f4a328d9250d88837f443389e7d7aaa187",
+          "url": "https://github.com/AIGovDev/aigov-dvc/blob/722bb0d8f4d89b6d9e1e9802ccf6628b3adc831a/reference.py"
+        },
+        {
+          "path": "test_reference.py",
+          "blob_sha": "b9c37766e832550243d42c587d6ad3d101ffba7c",
+          "url": "https://github.com/AIGovDev/aigov-dvc/blob/722bb0d8f4d89b6d9e1e9802ccf6628b3adc831a/test_reference.py"
+        }
+      ]
+    },
+    {
+      "id": "cosign",
+      "name": "Sigstore Cosign",
+      "category": "Artifact integrity",
+      "repository": "https://github.com/AIGovDev/aigov-cosign",
+      "commit": "0ac262136e5042ccfbc920d1bae7dd87fd12bd2c",
+      "reference_visibility": "public",
+      "upstream_version": "3.1.7",
+      "upstream_revision": "b885999ed48e497e2d8992e9bb89a3b69eedf687",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "python": "3.12.16",
+      "postgres": "16.2",
+      "outcome": "13 tests; one direct native signature control and 12 integrated cases, one authorized installed byte change and 11 unchanged.",
+      "test_count": 13,
+      "scope": "Actual native sign-blob/verify-blob, ephemeral static trust key and exact blob/bundle/key SHA256; signed Core executor, independent final bytes.",
+      "limitations": "No keyless identity, public transparency/timestamps, registry, official release trust proof, atomicity or real data; local Linux amd64 executable only.",
+      "evidence": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/AIGovDev/aigov-cosign/blob/0ac262136e5042ccfbc920d1bae7dd87fd12bd2c/README.md",
+          "blob_sha": "86f0b228798a8e9318a143732da9547ec5548895"
+        },
+        {
+          "path": "results.json",
+          "url": "https://github.com/AIGovDev/aigov-cosign/blob/0ac262136e5042ccfbc920d1bae7dd87fd12bd2c/results.json",
+          "blob_sha": "0ee9d604c6d931696df1bc95c88818d61945ff70"
+        }
+      ],
+      "test_status": "reported_pass_public_evidence",
+      "upstream_submission": {
+        "url": "https://github.com/sigstore/cosign/discussions/5353",
+        "status": "unanswered_question",
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false,
+      "source_files": [
+        {
+          "path": "reference.py",
+          "blob_sha": "59e649dab52e91d72178e2d028e67a685619e84f",
+          "url": "https://github.com/AIGovDev/aigov-cosign/blob/0ac262136e5042ccfbc920d1bae7dd87fd12bd2c/reference.py"
+        },
+        {
+          "path": "test_reference.py",
+          "blob_sha": "e26f707ef2005878a0c5c9732f4e7e148c2b195d",
+          "url": "https://github.com/AIGovDev/aigov-cosign/blob/0ac262136e5042ccfbc920d1bae7dd87fd12bd2c/test_reference.py"
+        }
+      ]
+    }
+  ],
+  "bundled_entries": [
+    {
+      "point": 1,
+      "id": "cedar",
+      "name": "Cedar",
+      "upstream_version": "CLI 4.16.0",
+      "upstream_revision": null,
+      "source_pin_url": "https://github.com/cedar-policy/cedar/releases/tag/cedar-policy-cli-v4.16.0",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "reviewed_archive_sha256": "e07894ebcb7a666036bf9498cd6081b4174e40ab44d3d9f3425f67a75cf9bade",
+      "result_evidence_path": "results.json",
+      "runtime": "Python 3.12; local PostgreSQL 16.2",
+      "test_count": 8,
+      "outcome": "One exact approved local effect and receipt, seven unchanged/no-receipt controls including explicit forbid and changed allowed content.",
+      "scope": "Native Cedar CLI exact permit/forbid request and policy evaluation; zero exit and no diagnostics required, signed Core executor rechecks.",
+      "limitations": "No production, external resource, schema validation, entity hierarchy or concurrent writer test.",
+      "prior_harness_notice": "Public AIGov Cosign AGPL-3.0 harness at 0ac262136e5042ccfbc920d1bae7dd87fd12bd2c; unchanged.",
+      "archive": "example-01-cedar.tar.gz",
+      "archive_sha256": "d01fced34945d59d52ffe165d9425510a1c9307c2f1a282f23a1f2963c4df2b7",
+      "new_code_license": "AGPL-3.0-only",
+      "test_status": "local_test_pass_package_verified",
+      "upstream_submission": {
+        "status": "not_submitted",
+        "url": null,
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false
+    },
+    {
+      "point": 2,
+      "id": "openfga",
+      "name": "OpenFGA",
+      "upstream_version": "1.23.1",
+      "upstream_revision": null,
+      "source_pin_url": "https://github.com/openfga/openfga/releases/tag/v1.23.1",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "reviewed_archive_sha256": "36fde876c05b99639dad7a6efd0a462e1dc87608ddd1ab96489f81724c8cf8d6",
+      "result_evidence_path": "results.json",
+      "runtime": "Python 3.12; local PostgreSQL 16.2",
+      "test_count": 6,
+      "outcome": "One exact approved local effect and receipt; five alternative or unauthorized cases unchanged.",
+      "scope": "Native OpenFGA higher-consistency permission check with explicit model ID and independent destination readback.",
+      "limitations": "Local trusted application only; no atomic permission/effect transaction or production service.",
+      "prior_harness_notice": "Public AIGov Cosign AGPL-3.0 harness at 0ac262136e5042ccfbc920d1bae7dd87fd12bd2c; unchanged.",
+      "archive": "example-02-openfga.tar.gz",
+      "archive_sha256": "9fe52b7d4278288adc162d8467c695bbeea665d3929f926bb1a77e63c125ac13",
+      "new_code_license": "AGPL-3.0-only",
+      "test_status": "local_test_pass_package_verified",
+      "upstream_submission": {
+        "status": "not_submitted",
+        "url": null,
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false
+    },
+    {
+      "point": 3,
+      "id": "spicedb",
+      "name": "SpiceDB",
+      "upstream_version": "1.58.0",
+      "upstream_revision": null,
+      "source_pin_url": "https://github.com/authzed/spicedb/releases/tag/v1.58.0",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "reviewed_archive_sha256": "bebec92118ea83be317fcf3fdcec8ec0304a9c2b70c65f162f4c32970f05b27f",
+      "result_evidence_path": "results.json",
+      "runtime": "Python 3.12; local PostgreSQL 16.2",
+      "test_count": 6,
+      "outcome": "One approved local installation and receipt; five unchanged controls including relation deletion after approval.",
+      "scope": "Actual SpiceDB memory datastore native HTTP CheckPermission with fullyConsistent true and checkedAt requirement; native Core authorization and readback.",
+      "limitations": "CheckPermission is not atomic with the local effect; token is not used as equality/canonical object ID. No production service.",
+      "prior_harness_notice": "Public AIGov Cosign AGPL-3.0 harness at 0ac262136e5042ccfbc920d1bae7dd87fd12bd2c; unchanged.",
+      "archive": "example-03-spicedb.tar.gz",
+      "archive_sha256": "1708483996910eb6673b3e4fcbafab7918d076a3c42ce8fea943bc8e58d5a0e0",
+      "new_code_license": "AGPL-3.0-only",
+      "test_status": "local_test_pass_package_verified",
+      "upstream_submission": {
+        "status": "not_submitted",
+        "url": null,
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false
+    },
+    {
+      "point": 4,
+      "id": "envoy",
+      "name": "Envoy",
+      "upstream_version": "1.40.2",
+      "upstream_revision": "b2d89e0ae53916f28770771fbdd49c5c99c5c5a2",
+      "source_pin_url": "https://github.com/envoyproxy/envoy/releases/tag/v1.40.2",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "reviewed_archive_sha256": "7bbc96b0071721e63a6bf6117ffb32037b12bb0cef1b99719319bab0dfd31eae",
+      "result_evidence_path": "RESULTS.txt",
+      "runtime": "Python 3.12.16; local PostgreSQL 16.2",
+      "test_count": 7,
+      "outcome": "Approved POST returns HTTP 200 and local file 0\u21927; six changed/missing/forged cases unchanged.",
+      "scope": "Actual native Envoy HTTP ext_authz proxy, distinct upstream performer and an in-memory one-use opaque ticket.",
+      "limitations": "Fixed local route, no TLS, durability, clustered state, production network or concurrent bypass tests.",
+      "prior_harness_notice": "Public AIGov KServe AGPL-3.0 harness at 582441475be9ae0a4769a40d30c4dc04c97fb9db; unchanged.",
+      "archive": "example-04-envoy.tar.gz",
+      "archive_sha256": "9dc46ac7259edc57fef17881bdc256f55ce9804bcdbaea07d02ac1b80bf90162",
+      "new_code_license": "AGPL-3.0-only",
+      "test_status": "local_test_pass_package_verified",
+      "upstream_submission": {
+        "status": "not_submitted",
+        "url": null,
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false
+    },
+    {
+      "point": 5,
+      "id": "openbao",
+      "name": "OpenBao",
+      "upstream_version": "2.7.4",
+      "upstream_revision": "d4c90227aed1b223f313500d5aaccef7c39fdc3f",
+      "source_pin_url": "https://github.com/openbao/openbao/releases/tag/v2.7.4",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "reviewed_archive_sha256": "5dae354c93fbd14f99b25d91806e9ff89fc1ab49a7eaad35f31cfc40615ddd89",
+      "result_evidence_path": "RESULTS.txt",
+      "runtime": "Python 3.12.16; local PostgreSQL 16.2",
+      "test_count": 7,
+      "outcome": "One short-lived valid-token local read and marker; six revoked/expired/substituted or unapproved cases no marker or receipt.",
+      "scope": "Actual OpenBao dev server, lookup-self and synthetic KV read, local independently observed marker.",
+      "limitations": "Token capability lifetime only, not dynamic backend secret lease IDs; non-atomic, no root trust or production security claim.",
+      "prior_harness_notice": "Public AIGov KServe AGPL-3.0 harness at 582441475be9ae0a4769a40d30c4dc04c97fb9db; unchanged.",
+      "archive": "example-05-openbao.tar.gz",
+      "archive_sha256": "bce725cda660180f629eae4e52c4a100b3923658e849f22f3ff7cb30bcd7e733",
+      "new_code_license": "AGPL-3.0-only",
+      "test_status": "local_test_pass_package_verified",
+      "upstream_submission": {
+        "status": "not_submitted",
+        "url": null,
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false
+    },
+    {
+      "point": 6,
+      "id": "conftest",
+      "name": "Conftest",
+      "upstream_version": "0.71.1",
+      "upstream_revision": null,
+      "source_pin_url": "https://github.com/open-policy-agent/conftest/releases/tag/v0.71.1",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "reviewed_archive_sha256": "2b10a78a773d4dc7b2c4bda42311baf92d4f1e6e5effe801b94712351fc3cf0f",
+      "result_evidence_path": "results.json",
+      "runtime": "Python 3.12; local PostgreSQL 16.2",
+      "test_count": 7,
+      "outcome": "One approved exact local installation and receipt; six changed, malformed or unapproved cases no effect or receipt.",
+      "scope": "Native Conftest test of exact captured JSON and Rego policy, explicit successes and zero warnings/failures.",
+      "limitations": "Trusted local caller and paths; no cluster validation, production boundary or concurrent writer guarantee.",
+      "prior_harness_notice": "Public AIGov Cosign AGPL-3.0 harness at 0ac262136e5042ccfbc920d1bae7dd87fd12bd2c; unchanged.",
+      "archive": "example-06-conftest.tar.gz",
+      "archive_sha256": "5947347466b3b4dc8f3db04c154d1d346ebee7fac0a77de08e2303549a341aa0",
+      "new_code_license": "AGPL-3.0-only",
+      "test_status": "local_test_pass_package_verified",
+      "upstream_submission": {
+        "status": "not_submitted",
+        "url": null,
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false
+    },
+    {
+      "point": 7,
+      "id": "kyverno",
+      "name": "Kyverno CLI",
+      "upstream_version": "1.20.0",
+      "upstream_revision": null,
+      "source_pin_url": "https://github.com/kyverno/kyverno/releases/tag/v1.20.0",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "reviewed_archive_sha256": "1516fac8967d0fcbe7199ee5ab885fac350560de344d9364bae11fbb3589e709",
+      "result_evidence_path": "results.json",
+      "runtime": "Python 3.12; local PostgreSQL 16.2",
+      "test_count": 7,
+      "outcome": "One approved local install effect and receipt; six unchanged controls including non-applicable manifest, invalid label and changed policy.",
+      "scope": "Native Kyverno CLI validating policy CEL against captured manifest bytes; independent file readback.",
+      "limitations": "No actual Kubernetes admission or deployment, cluster state, concurrency or production guarantee.",
+      "prior_harness_notice": "Public AIGov Cosign AGPL-3.0 harness at 0ac262136e5042ccfbc920d1bae7dd87fd12bd2c; unchanged.",
+      "archive": "example-07-kyverno.tar.gz",
+      "archive_sha256": "72042b8e3ac22a74b852ec8c9755aa90741e67bbed766b4e7cb28c158c6d1c81",
+      "new_code_license": "AGPL-3.0-only",
+      "test_status": "local_test_pass_package_verified",
+      "upstream_submission": {
+        "status": "not_submitted",
+        "url": null,
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false
+    },
+    {
+      "point": 8,
+      "id": "nats",
+      "name": "NATS JetStream",
+      "upstream_version": "NATS Server 2.15.4; nats-py 2.17.0",
+      "upstream_revision": null,
+      "source_pin_url": "https://github.com/nats-io/nats-server/releases/tag/v2.15.4",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "reviewed_archive_sha256": "e7fff90e8f4464d769ac654a975dba472039790e681ab82499b220f69ba4799b",
+      "result_evidence_path": "RESULTS.txt",
+      "runtime": "Python 3.12.16; local PostgreSQL 16.2",
+      "test_count": 6,
+      "outcome": "One allowed real subject/payload persisted in stream; five controls stream empty and no receipt.",
+      "scope": "Actual file-backed local JetStream, separate client stream_info/get_msg.",
+      "limitations": "No restart, replication, consumer acknowledgment, broker ACL or exactly-once claim.",
+      "prior_harness_notice": "Public AIGov KServe AGPL-3.0 harness at 582441475be9ae0a4769a40d30c4dc04c97fb9db; unchanged.",
+      "archive": "example-08-nats.tar.gz",
+      "archive_sha256": "b2a05f69f71019ccf4c34eb70447b9caaf19eac067dab37c271aa2f12cd4717e",
+      "new_code_license": "AGPL-3.0-only",
+      "test_status": "local_test_pass_package_verified",
+      "upstream_submission": {
+        "status": "not_submitted",
+        "url": null,
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false
+    },
+    {
+      "point": 9,
+      "id": "wasmtime",
+      "name": "Wasmtime",
+      "upstream_version": "Python SDK 51.0.0",
+      "upstream_revision": null,
+      "source_pin_url": "https://pypi.org/project/wasmtime/51.0.0/",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "reviewed_archive_sha256": "592a01cc115bcd84447c82a16eca212ee9b2e7bcb5ce3320f1030d7af61d6962",
+      "result_evidence_path": "RESULTS.txt",
+      "runtime": "Python 3.12.16; local PostgreSQL 16.2",
+      "test_count": 7,
+      "outcome": "One approved host function writes 0\u21927; five other integrated cases unchanged; undeclared import rejected.",
+      "scope": "Actual local Wasmtime host boundary with one trusted synthetic WAT module and one imported function.",
+      "limitations": "No arbitrary untrusted sandbox assurance, WASI, process/container security or concurrency guarantee.",
+      "prior_harness_notice": "Public AIGov KServe AGPL-3.0 harness at 582441475be9ae0a4769a40d30c4dc04c97fb9db; unchanged.",
+      "archive": "example-09-wasmtime.tar.gz",
+      "archive_sha256": "7f5657429aaaff1fd17663a4f1a5e6ef486fd548530498af4f83013932b58740",
+      "new_code_license": "AGPL-3.0-only",
+      "test_status": "local_test_pass_package_verified",
+      "upstream_submission": {
+        "status": "not_submitted",
+        "url": null,
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false
+    },
+    {
+      "point": 10,
+      "id": "github-attestations",
+      "name": "GitHub Artifact Attestations",
+      "upstream_version": "GitHub CLI 2.108.0; Coop v0.10.0 public artifact",
+      "upstream_revision": "05b4fa547d19f43e1be313684584c7e8e378e2a8",
+      "source_pin_url": "https://github.com/trailofbits/coop/releases/tag/v0.10.0",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "reviewed_archive_sha256": "3c315ddf889b6af965541cd18b89a6759c923198e0d09d4152f024a60acb20b5",
+      "result_evidence_path": "RESULTS.txt",
+      "runtime": "GH CLI; Python 3.12.16; local PostgreSQL 16.2",
+      "test_count": 7,
+      "outcome": "Six integrated tests (one exact authorized staging, five no staged file/receipt) and one additional native CLI authentication/tamper/signer verification test.",
+      "scope": "Actual gh attestation verify authentic public SLSA bundle, exact artifact, bundle, source commit, repository, signer workflow and purpose bound to native Core; local staged byte digest independently observed.",
+      "limitations": "One already-issued provenance example and inert local staging only. No artifact extraction/execution, attestation issuance, GitHub workflow mutation, trust policy, production deployment or SLSA certification.",
+      "prior_harness_notice": "Public AIGov KServe AGPL-3.0 harness at 582441475be9ae0a4769a40d30c4dc04c97fb9db; unchanged.",
+      "archive": "example-10-github-attestations.tar.gz",
+      "archive_sha256": "1a962a0042079f7f6b6888ea930f5e4989ea2bb4e9be9e580e9433f4b7ac2411",
+      "new_code_license": "AGPL-3.0-only",
+      "test_status": "local_test_pass_package_verified",
+      "upstream_submission": {
+        "status": "not_submitted",
+        "url": null,
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false
+    },
+    {
+      "point": 11,
+      "id": "dagster",
+      "name": "Dagster",
+      "upstream_version": "1.13.35",
+      "upstream_revision": "c1126af45c8a48e297bbca3461ea9153d1c343d5",
+      "source_pin_url": "https://github.com/dagster-io/dagster/releases/tag/1.13.35",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "reviewed_archive_sha256": "61c11f37fa1a5c7be819cbd6a5d4e53c7cc7b2f97b3ca49ad4eb76fc0d6dbf1a",
+      "result_evidence_path": "results.json",
+      "runtime": "Python SDK; local PostgreSQL 16.2",
+      "test_count": 6,
+      "outcome": "One approved downstream asset event/local file change/receipt; five negatives no downstream materialization and unchanged file.",
+      "scope": "Actual Dagster materialize graph and native blocking asset check; separate exact Core approval.",
+      "limitations": "No Dagster Cloud, production, atomicity across Dagster/Core or independently signed asset-check event.",
+      "prior_harness_notice": "Public AIGov KServe AGPL-3.0 harness at 582441475be9ae0a4769a40d30c4dc04c97fb9db; unchanged.",
+      "archive": "example-11-dagster.tar.gz",
+      "archive_sha256": "ac7ece5251044ea60179848b78176fca80bf8f9aa862ca5b3a65b83af6150656",
+      "new_code_license": "AGPL-3.0-only",
+      "test_status": "local_test_pass_package_verified",
+      "upstream_submission": {
+        "status": "not_submitted",
+        "url": null,
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false
+    },
+    {
+      "point": 12,
+      "id": "metaflow",
+      "name": "Metaflow",
+      "upstream_version": "2.19.41",
+      "upstream_revision": "76ad41d72a28b2caa4ed2fed80f5a8f9c1503bb7",
+      "source_pin_url": "https://github.com/Netflix/metaflow/releases/tag/2.19.41",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "reviewed_archive_sha256": "ded09e2ab4125b1942168035ceb0ad4b3f5897a160136bc3c1f0843758b7d672",
+      "result_evidence_path": "results.json",
+      "runtime": "Python SDK; local PostgreSQL 16.2",
+      "test_count": 6,
+      "outcome": "One local effect and receipt from approved earlier run while newer exists; five negative controls unchanged.",
+      "scope": "Real two local FlowSpec CLI runs and Run/DataArtifact APIs, exact pathspec and native checksum plus independent bounded payload digest.",
+      "limitations": "No remote distributed execution, checkpoint semantics, safe untrusted pickle loading, production or atomic cross-system commits.",
+      "prior_harness_notice": "Public AIGov KServe AGPL-3.0 harness at 582441475be9ae0a4769a40d30c4dc04c97fb9db; unchanged.",
+      "archive": "example-12-metaflow.tar.gz",
+      "archive_sha256": "27eed938db12b850ee01daab7f20272c7ff7f492ea728b34dd7b8f3ad6bf2961",
+      "new_code_license": "AGPL-3.0-only",
+      "test_status": "local_test_pass_package_verified",
+      "upstream_submission": {
+        "status": "not_submitted",
+        "url": null,
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false
+    },
+    {
+      "point": 13,
+      "id": "zenml",
+      "name": "ZenML",
+      "upstream_version": "0.100.0",
+      "upstream_revision": "f5c887998de2b426c875f6d47d70e18a084c76b4",
+      "source_pin_url": "https://github.com/zenml-io/zenml/releases/tag/0.100.0",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "reviewed_archive_sha256": "a0b65b6c642956e6c8d5b069e9e9c22b23822349a97c92416f01bb27ccd70a24",
+      "result_evidence_path": "results.json",
+      "runtime": "Python SDK; local PostgreSQL 16.2",
+      "test_count": 7,
+      "outcome": "Approved first exact version UUID stage null\u2192staging; other unchanged. Six negatives keep both versions unchanged.",
+      "scope": "Actual native ZenML Model Control Plane local SQLite SDK Client update/read stage and exact UUID/metadata digest.",
+      "limitations": "Model metadata transition only; no served/trained model, remote account, production, atomicity or direct writer defense.",
+      "prior_harness_notice": "Public AIGov KServe AGPL-3.0 harness at 582441475be9ae0a4769a40d30c4dc04c97fb9db; unchanged.",
+      "archive": "example-13-zenml.tar.gz",
+      "archive_sha256": "e4c31024ae077ab6bce97e2f285d729dca691a0e6b6cdf34b98cc7e518cb8f4a",
+      "new_code_license": "AGPL-3.0-only",
+      "test_status": "local_test_pass_package_verified",
+      "upstream_submission": {
+        "status": "not_submitted",
+        "url": null,
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false
+    },
+    {
+      "point": 14,
+      "id": "ray-serve",
+      "name": "Ray Serve",
+      "upstream_version": "2.61.0",
+      "upstream_revision": "57eb4449db0fd947ffd304817e4e063bcf7adeb3",
+      "source_pin_url": "https://github.com/ray-project/ray/tree/57eb4449db0fd947ffd304817e4e063bcf7adeb3",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "reviewed_archive_sha256": "445d9ad80bbd80635ece8e6e32b8d60e45e845cf9b551f2f6e81eb15b08f7485",
+      "result_evidence_path": "results.json",
+      "runtime": "Ray SDK experimental in-process mode; local PostgreSQL 16.2",
+      "test_count": 6,
+      "outcome": "One approved active handle prediction 3\u21927 and receipt; five negatives unchanged; old handle remains callable.",
+      "scope": "Actual documented experimental in-process serve.run local testing and DeploymentHandle .remote result readback; exact bounded config approved.",
+      "limitations": "Full Ray runtime startup failed due to environment socket permissions; no real HTTP, native controller, distributed runtime, serving rollout, old-handle retirement or production tests. Local test flag is experimental.",
+      "prior_harness_notice": "Public AIGov KServe AGPL-3.0 harness at 582441475be9ae0a4769a40d30c4dc04c97fb9db; unchanged.",
+      "archive": "example-14-ray-serve.tar.gz",
+      "archive_sha256": "e4f80102e135f69ce78e940ecb8a989a3dedf4379bb15dbc9ebb811c9f179ef0",
+      "new_code_license": "AGPL-3.0-only",
+      "test_status": "local_test_pass_package_verified",
+      "upstream_submission": {
+        "status": "not_submitted",
+        "url": null,
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false
+    },
+    {
+      "point": 15,
+      "id": "bentoml",
+      "name": "BentoML",
+      "upstream_version": "1.4.40",
+      "upstream_revision": null,
+      "source_pin_url": "https://github.com/bentoml/BentoML/releases/tag/v1.4.40",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "reviewed_archive_sha256": "1bbb31c9301944ea50f0ad466529ee51378653d70a0cdadbcad2080cd5dbd8bb",
+      "result_evidence_path": "results.txt",
+      "runtime": "Python 3.12; local PostgreSQL 16.2",
+      "test_count": 9,
+      "outcome": "Approved exact model tag/digest/input predicts 7, output changes; eight negatives unchanged including different valid model predicts 13; failure receipt distinct.",
+      "scope": "Actual bentoml.sklearn save/load APIs and a small locally generated model; independently read file and independently load model.",
+      "limitations": "No Bento packaging/deployment, real serving, concurrency or unsafe untrusted pickle input. Trusted fixture only.",
+      "prior_harness_notice": "Public AIGov DVC AGPL-3.0-only harness at 722bb0d8f4d89b6d9e1e9802ccf6628b3adc831a; unchanged. Public AIGov Cosign AGPL-3.0 harness at 0ac262136e5042ccfbc920d1bae7dd87fd12bd2c; unchanged.",
+      "archive": "example-15-bentoml.tar.gz",
+      "archive_sha256": "82c36897238ed4bd3229cb4d4d111048ec951c5a7e6aff9b395ee4be1cdc7c51",
+      "new_code_license": "AGPL-3.0-only",
+      "test_status": "local_test_pass_package_verified",
+      "upstream_submission": {
+        "status": "not_submitted",
+        "url": null,
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false
+    },
+    {
+      "point": 17,
+      "id": "airflow",
+      "name": "Apache Airflow",
+      "upstream_version": "3.4.1",
+      "upstream_revision": null,
+      "source_pin_url": "https://github.com/apache/airflow/releases/tag/3.4.1",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "reviewed_archive_sha256": "6aa1c9e423a33905d11bd57dbef7b7f9518e0fa6aa11cc6667380a3bd97b0051",
+      "result_evidence_path": "results.txt",
+      "runtime": "Python 3.12; local PostgreSQL 16.2",
+      "test_count": 7,
+      "outcome": "All actual two-task DAG runs succeeded; one approved local file change and receipt, six negatives unchanged; all ledgers verified.",
+      "scope": "Actual local dag.test() two tasks, inspection and exact approved release; separate Airflow metadata SQLite task/run readback and destination file.",
+      "limitations": "Successful DAG does not imply effect authorized. No real airflow scheduler/executor cluster, deployed ML, retry, concurrency or production-wide enforcement.",
+      "prior_harness_notice": "Public AIGov DVC/Cosign AGPL-3.0 harnesses at 722bb0d8f4d89b6d9e1e9802ccf6628b3adc831a and 0ac262136e5042ccfbc920d1bae7dd87fd12bd2c; unchanged.",
+      "archive": "example-17-airflow.tar.gz",
+      "archive_sha256": "0998487dc653a62efda9141cd38c7e3f41d50d6f0bf88c9c53877da05bcbdb52",
+      "new_code_license": "AGPL-3.0-only",
+      "test_status": "local_test_pass_package_verified",
+      "upstream_submission": {
+        "status": "not_submitted",
+        "url": null,
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false
+    },
+    {
+      "point": 18,
+      "id": "lakefs",
+      "name": "lakeFS",
+      "upstream_version": "1.89.0",
+      "upstream_revision": null,
+      "source_pin_url": "https://github.com/treeverse/lakeFS/releases/tag/v1.89.0",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "reviewed_archive_sha256": "606cd8347b4416a2ed84c724e4a6030ed92ca6c9f319c25a8e3b5616a73f7e92",
+      "result_evidence_path": "results.txt",
+      "runtime": "Python 3.12; local PostgreSQL 16.2",
+      "test_count": 8,
+      "outcome": "Approved exact source/destination commit and content digest merge changes main ref and object; seven controls unchanged including post-verdict drift (failure receipt).",
+      "scope": "Actual lakeFS local quickstart server and local block store, immutable source commit; fresh API client reads destination commit and content independently.",
+      "limitations": "No atomic source/target compare-and-swap, production cluster, remote object storage, multi-tenant policies, concurrency or bypass protection. Upstream BSL1.1 non-production test, no binary/source redistribution or relicensing.",
+      "prior_harness_notice": "Public AIGov DVC/Cosign AGPL-3.0 harnesses at 722bb0d8f4d89b6d9e1e9802ccf6628b3adc831a and 0ac262136e5042ccfbc920d1bae7dd87fd12bd2c; unchanged.",
+      "archive": "example-18-lakefs.tar.gz",
+      "archive_sha256": "cbac5dcda3741047fd63bebfad7197f66d3492df27d27cb620d41d75585f41a7",
+      "new_code_license": "AGPL-3.0-only",
+      "test_status": "local_test_pass_package_verified",
+      "upstream_submission": {
+        "status": "not_submitted",
+        "url": null,
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false
+    },
+    {
+      "point": 19,
+      "id": "pyiceberg",
+      "name": "Apache PyIceberg",
+      "upstream_version": "0.12.0",
+      "upstream_revision": null,
+      "source_pin_url": "https://github.com/apache/iceberg-python/releases/tag/pyiceberg-0.12.0",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "reviewed_archive_sha256": "232d3132c87cd5df60aaeae780d8e3fd08726cb1b4970fd64303e03c67228924",
+      "result_evidence_path": "results.txt",
+      "runtime": "Python 3.12; local PostgreSQL 16.2",
+      "test_count": 8,
+      "outcome": "One permitted actual append changes snapshot and rows, seven unchanged controls; failed-performer receipt not success.",
+      "scope": "Real PyIceberg SQLite SQL Catalog, exact table UUID/base snapshot ID/row append digest; new catalog client observes data.",
+      "limitations": "Sequential fixture only; no concurrency, atomic cross-system commits, catalog-wide enforcement or direct writer isolation.",
+      "prior_harness_notice": "Public AIGov DVC AGPL-3.0-only harness at 722bb0d8f4d89b6d9e1e9802ccf6628b3adc831a; unchanged. Public AIGov Cosign AGPL-3.0 harness at 0ac262136e5042ccfbc920d1bae7dd87fd12bd2c; unchanged.",
+      "archive": "example-19-pyiceberg.tar.gz",
+      "archive_sha256": "d2bce65f583094d90c7ac09d2a299a4bf17dcbb7b509ff955a7c0407138d789d",
+      "new_code_license": "AGPL-3.0-only",
+      "test_status": "local_test_pass_package_verified",
+      "upstream_submission": {
+        "status": "not_submitted",
+        "url": null,
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false
+    },
+    {
+      "point": 20,
+      "id": "delta",
+      "name": "Delta Lake delta-rs",
+      "upstream_version": "deltalake 1.7.0",
+      "upstream_revision": null,
+      "source_pin_url": "https://pypi.org/project/deltalake/1.7.0/",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "reviewed_archive_sha256": "19d6c6675e86a120b2f8c53957f3dfde159a0a613d3ac7ab1524246a3907486e",
+      "result_evidence_path": "results.json",
+      "runtime": "Python 3.12.16; local PostgreSQL 16.2",
+      "test_count": 6,
+      "outcome": "One authorized real append changes Delta version/rows, five negatives unchanged/no receipt.",
+      "scope": "Native delta-rs append, fresh DeltaTable metadata/version and sorted row readback.",
+      "limitations": "Sequential local append; no compare-and-swap, object storage, concurrent commits, crash recovery or direct writer defense.",
+      "prior_harness_notice": "Public AIGov DVC AGPL-3.0-only harness at 722bb0d8f4d89b6d9e1e9802ccf6628b3adc831a; unchanged.",
+      "archive": "example-20-delta.tar.gz",
+      "archive_sha256": "33bbe6feaae09b1eca95d0cf5cd0a0ccbae76eb7208905ef8570de4ea07a083b",
+      "new_code_license": "AGPL-3.0-only",
+      "test_status": "local_test_pass_package_verified",
+      "upstream_submission": {
+        "status": "not_submitted",
+        "url": null,
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false
+    },
+    {
+      "point": 21,
+      "id": "dbt",
+      "name": "dbt Core",
+      "upstream_version": "dbt Core 1.12.8; dbt-duckdb 1.12.0",
+      "upstream_revision": null,
+      "source_pin_url": "https://pypi.org/project/dbt-core/1.12.8/",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "reviewed_archive_sha256": "16467c1fb6607ddb0300365566f405bed22e657a02b3c770a9d393a88a475c4b",
+      "result_evidence_path": "results.json",
+      "runtime": "Python 3.12.16; local PostgreSQL 16.2",
+      "test_count": 8,
+      "outcome": "Two native passing builds and one failing build; one exact approved local pointer change; seven unchanged.",
+      "scope": "Actual dbt build of local DuckDB model and native SQL data test; exact manifest/result invocation IDs and observed rows.",
+      "limitations": "Build runs before authorization; no signed provenance attestation, arbitrary DBT SQL authorization, actual release or concurrency.",
+      "prior_harness_notice": "Public AIGov DVC AGPL-3.0-only harness at 722bb0d8f4d89b6d9e1e9802ccf6628b3adc831a; unchanged.",
+      "archive": "example-21-dbt.tar.gz",
+      "archive_sha256": "1351350bd6a00395f5d27fbb7332a41e8cc5c44940b6ea30c855545966830d8f",
+      "new_code_license": "AGPL-3.0-only",
+      "test_status": "local_test_pass_package_verified",
+      "upstream_submission": {
+        "status": "not_submitted",
+        "url": null,
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false
+    },
+    {
+      "point": 22,
+      "id": "soda",
+      "name": "Soda Core",
+      "upstream_version": "4.32.0; soda-duckdb 4.32.0; DuckDB 1.5.6",
+      "upstream_revision": null,
+      "source_pin_url": "https://github.com/sodadata/soda-core",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "reviewed_archive_sha256": "fe7a6e5b61242e8e5905a97c97547820129d8342fb352667ce9e7a915836a299",
+      "result_evidence_path": "results.json",
+      "runtime": "Python 3.12.16; two isolated venvs; local PostgreSQL 16.2",
+      "test_count": 8,
+      "outcome": "One direct native pass/fail control; seven integrated cases with one approved pointer change/receipt and six unchanged.",
+      "scope": "Actual Soda CLI YAML contract and local DuckDB table rows; separate dependency venv; exact source/contract YAML and observed data digest bound to Core.",
+      "limitations": "Sequential local pointer only. Proprietary connector wheel metadata is recorded; no connector implementation distributed or relicensed. No remote, production, atomicity or cryptographic Soda attestation.",
+      "prior_harness_notice": "Public AIGov DVC AGPL-3.0-only harness at 722bb0d8f4d89b6d9e1e9802ccf6628b3adc831a; unchanged.",
+      "archive": "example-22-soda.tar.gz",
+      "archive_sha256": "602355f77dc33b797926f53150cce2e06aaa0e8f0d2509cc6be10cd672a24aff",
+      "new_code_license": "AGPL-3.0-only",
+      "test_status": "local_test_pass_package_verified",
+      "upstream_submission": {
+        "status": "not_submitted",
+        "url": null,
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false
+    },
+    {
+      "point": 23,
+      "id": "pandera",
+      "name": "Pandera",
+      "upstream_version": "0.37.1",
+      "upstream_revision": null,
+      "source_pin_url": "https://pypi.org/project/pandera/0.37.1/",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "reviewed_archive_sha256": "cc5b19bd13e7f041b17d18f11b2bc3ef81b0c32065d3624b8c66c3218c326bc3",
+      "result_evidence_path": "results.json",
+      "runtime": "Python 3.12.16; local PostgreSQL 16.2",
+      "test_count": 8,
+      "outcome": "One approved valid dataset/schema updates pointer, seven negatives independently unchanged.",
+      "scope": "Actual native Pandera DataFrameSchema on local synthetic CSV; hashes of schema/data bound to Core approval.",
+      "limitations": "Local pointer fixture only, not dataset publication, training, schema registry, direct writer isolation or CE.",
+      "prior_harness_notice": "Public AIGov DVC AGPL-3.0-only harness at 722bb0d8f4d89b6d9e1e9802ccf6628b3adc831a; unchanged.",
+      "archive": "example-23-pandera.tar.gz",
+      "archive_sha256": "198b703b79ee1e12119734fdf62398bfd45dcd629fd033e72225ebb034454635",
+      "new_code_license": "AGPL-3.0-only",
+      "test_status": "local_test_pass_package_verified",
+      "upstream_submission": {
+        "status": "not_submitted",
+        "url": null,
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false
+    },
+    {
+      "point": 24,
+      "id": "datahub",
+      "name": "DataHub SDK",
+      "upstream_version": "acryl-datahub 1.9.0.7",
+      "upstream_revision": null,
+      "source_pin_url": "https://pypi.org/project/acryl-datahub/1.9.0.7/",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "reviewed_archive_sha256": "ecbb2e584224585718d5258311e247fa79c89a01430995e87efc7d4fa60904de",
+      "result_evidence_path": "results.json",
+      "runtime": "Python 3.12.16; separate SDK venv; local PostgreSQL 16.2",
+      "test_count": 7,
+      "outcome": "One approved local MCP artifact changes/receipt; six controls unchanged/no receipt.",
+      "scope": "Actual SDK MetadataChangeProposalWrapper/UpstreamLineageClass and write_metadata_file; fixture data/evidence digest and exact rendered lineage artifact bound to approval.",
+      "limitations": "Native local JSON MCP artifact only, not server ingestion, actual remote lineage graph, standardized authorization digest or production/CE integration.",
+      "prior_harness_notice": "Public AIGov DVC AGPL-3.0-only harness at 722bb0d8f4d89b6d9e1e9802ccf6628b3adc831a; unchanged.",
+      "archive": "example-24-datahub.tar.gz",
+      "archive_sha256": "fffd4e5532360f03533380883590cac1b06ff3880d9fd598e59f56967a4b0e35",
+      "new_code_license": "AGPL-3.0-only",
+      "test_status": "local_test_pass_package_verified",
+      "upstream_submission": {
+        "status": "not_submitted",
+        "url": null,
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false
+    },
+    {
+      "point": 25,
+      "id": "marquez",
+      "name": "Marquez",
+      "upstream_version": "0.50.0",
+      "upstream_revision": null,
+      "source_pin_url": "https://github.com/MarquezProject/marquez/tree/0.50.0",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "reviewed_archive_sha256": "97a6c0a8337aa4fae60fa551a0c9f639910d0e06e99f41e0bd58c664fcb4381c",
+      "result_evidence_path": "results.json",
+      "runtime": "Java 21.0.13.1; isolated local PostgreSQL 16.2; Python Core SDK",
+      "test_count": 7,
+      "outcome": "One approved actual SQLite commit + Core receipt + observed Marquez completed run; one committed but lineage unavailable, five negatives no row/no lineage/no receipt.",
+      "scope": "Actual local standalone official Marquez release JAR pinned from official OCI image/layer (not redistributed); committed row and recorded Core receipt distinguished from independently observed OpenLineage run UUID/status/output.",
+      "limitations": "No atomic cross-system transaction, durable delivery/retry, production, remote deployment, graph authorization, crash recovery or cryptographic Marquez attestation. Lineage outage is not proof of prevention.",
+      "prior_harness_notice": "Public AIGov DVC AGPL-3.0-only harness at 722bb0d8f4d89b6d9e1e9802ccf6628b3adc831a; unchanged.",
+      "archive": "example-25-marquez.tar.gz",
+      "archive_sha256": "2c69f5466d0c6e4047bb0995bad299c48c2b9f5ce2919803abc70862a53e6982",
+      "new_code_license": "AGPL-3.0-only",
+      "test_status": "local_test_pass_package_verified",
+      "upstream_submission": {
+        "status": "not_submitted",
+        "url": null,
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false
+    },
+    {
+      "point": 26,
+      "id": "otel",
+      "name": "OpenTelemetry Collector",
+      "upstream_version": "0.167.0",
+      "upstream_revision": null,
+      "source_pin_url": "https://github.com/open-telemetry/opentelemetry-collector-releases/releases/tag/v0.167.0",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "reviewed_archive_sha256": "78ce2e38bd24463c5e9b31d157ae0869ae2726ed2fc76db68bdc35f668baf431",
+      "result_evidence_path": "results.json",
+      "runtime": "Python 3.12; local PostgreSQL 16.2",
+      "test_count": 4,
+      "outcome": "Two approved local writes and receipts, including telemetry unavailable after write; two unchanged denied/no-approval cases; 4/2/2 matched exported event references.",
+      "scope": "Actual Collector OTLP HTTP JSON pipeline to an independent local sink, client adapter reads only event IDs/type/hash from Core verified export.",
+      "limitations": "Telemetry success is not a commit, and telemetry failure cannot reverse a commit. No native Core OTel output claim, exactly-once export, distributed commit, or production logging guarantee.",
+      "prior_harness_notice": "Public AIGov Cosign AGPL-3.0 harness at 0ac262136e5042ccfbc920d1bae7dd87fd12bd2c; unchanged.",
+      "archive": "example-26-otel.tar.gz",
+      "archive_sha256": "6d203fac2ec4a88e628c8577cef769ecb5c3c1788dcdc876109d7273e8129f41",
+      "new_code_license": "AGPL-3.0-only",
+      "test_status": "local_test_pass_package_verified",
+      "upstream_submission": {
+        "status": "not_submitted",
+        "url": null,
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false
+    },
+    {
+      "point": 27,
+      "id": "buildkite",
+      "name": "Buildkite Agent",
+      "upstream_version": "4.23.0",
+      "upstream_revision": null,
+      "source_pin_url": "https://github.com/buildkite/agent/releases/tag/v4.23.0",
+      "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+      "reviewed_archive_sha256": "ccdb75c32a6911b818d289427f0a2a9ef12f6d82b852a93514dbd442c003bc0a",
+      "result_evidence_path": "results.json",
+      "runtime": "Python 3.12; local PostgreSQL 16.2",
+      "test_count": 7,
+      "outcome": "One local staged normalized pipeline change/receipt; six missing/changed/invalid/unauthorized controls unchanged.",
+      "scope": "Actual native buildkite-agent pipeline upload --dry-run, restricted local block dependency guard, exact input/parsed output bound to Core.",
+      "limitations": "No actual Buildkite upload, live manual block approval, build scheduler, command execution or cloud deployment; restricted parser/fixture only.",
+      "prior_harness_notice": "Public AIGov Cosign AGPL-3.0 harness at 0ac262136e5042ccfbc920d1bae7dd87fd12bd2c; unchanged.",
+      "archive": "example-27-buildkite.tar.gz",
+      "archive_sha256": "87468e2b9a65e36af357e1f46b97f99a8c1007d282c1863041a7defb36149972",
+      "new_code_license": "AGPL-3.0-only",
+      "test_status": "local_test_pass_package_verified",
+      "upstream_submission": {
+        "status": "not_submitted",
+        "url": null,
+        "checked_date": "2026-12-22"
+      },
+      "independent_evaluation": false,
+      "production_tested": false
+    }
+  ],
+  "case_study": {
+    "point": 29,
+    "id": "ml-lifecycle",
+    "name": "Combined local ML lifecycle",
+    "upstream_version": "DVC 3.67.1; GX 1.25.0; scikit-learn 1.10.0; MLflow 3.19.0; skops 0.16.0; KServe 0.21.0",
+    "upstream_revision": null,
+    "source_pin_url": "https://github.com/AIGovDev/aigov-core/tree/296fc39571f77113e5ef5fee9c41a51b729d9056",
+    "core_revision": "296fc39571f77113e5ef5fee9c41a51b729d9056",
+    "reviewed_archive_sha256": "9dc4823e79057ab205e3915878174ae4341779e6710cca2473a01d21bc4059e6",
+    "result_evidence_path": "results.json",
+    "runtime": "Python 3.12; local PostgreSQL; native Core SDK 0.4.0rc1",
+    "test_count": 7,
+    "outcome": "Approved release independently observes MLflow alias 1\u21922 and KServe prediction at x=3 from 3\u21927, with receipt; six negative scenarios alias/prediction unchanged and no receipt; seven Core ledgers verified.",
+    "scope": "New genuinely combined local Git/DVC revision, actual GX validation, sklearn training, MLflow registration, native signed Core execution and actual KServe V1 ASGI inference readback.",
+    "limitations": "Two separate service mutations are non-atomic; baseline setup, training and artifact construction before gate. Trusted local fixture provenance, no actual cluster or listening server deployment, no independent model-trust attestation, concurrency/crash/production/CE guarantee.",
+    "prior_harness_notice": "Native Core test/guard fixture adapted from public AGPL-3.0 AIGov examples; prior license unchanged.",
+    "archive": "example-29-ml-lifecycle.tar.gz",
+    "archive_sha256": "a149cb57469fe583de44b6332fdd93d688bd7472117f04f257e28fb12e7f9753",
+    "new_code_license": "AGPL-3.0-only",
+    "test_status": "local_test_pass_package_verified",
+    "upstream_submission": {
+      "status": "not_submitted",
+      "url": null,
+      "checked_date": "2026-12-22"
+    },
+    "independent_evaluation": false,
+    "production_tested": false
+  },
+  "blocked_diagnostic": {
+    "point": 16,
+    "name": "ClearML offline model SDK diagnostic",
+    "upstream_version": "2.4.2",
+    "source_pin_url": "https://pypi.org/project/clearml/2.4.2/",
+    "runtime": "Python 3.12; actual offline SDK only",
+    "outcome": "Documented OutputModel.update_weights fails before copy: AttributeError: 'DummyModel' object has no attribute 'locked'. Three clean reproductions; zero offline output model records/model entries; native Task.upload_artifact control one byte-identical artifact. The same error was observed in a fourth clean SDK-only environment after the three archived reproductions.",
+    "scope": "Actual documented offline OutputModel call and separate local native artifact control. No server registry or Core integration.",
+    "limitations": "Blocked requested integration. Self-hosted server setup requires Docker unavailable to the test environment. No valid Core authorization test occurred. No remote service or actual registry claim.",
+    "archive_sha256": "b8f479c46fd3b536390486292730958304820205c0d5995979a7bb796d4aeb7c",
+    "reviewed_archive_sha256": "cffc9e67562ad8313cf5758cc8651b5a50c5b719f030d8f11b569d4a293be2fd",
+    "result_evidence_path": "results.txt",
+    "new_code_license": "AGPL-3.0-only",
+    "archive": "diagnostic-16-clearml-offline.tar.gz",
+    "diagnostic_status": "blocked_native_sdk",
+    "integrated_core_tests": 0,
+    "clean_reproductions": 3,
+    "upstream_submission": {
+      "status": "not_submitted",
+      "url": null,
+      "checked_date": "2026-12-22"
+    },
+    "known_upstream_issue": {
+      "url": "https://github.com/clearml/clearml/issues/1243",
+      "reproduction_comment": "https://github.com/clearml/clearml/issues/1243#issuecomment-3346902521",
+      "maintenance_comment": "https://github.com/clearml/clearml/issues/1243#issuecomment-7728433524",
+      "status": "fix_announced_for_next_release",
+      "checked_date": "2026-12-22"
+    }
+  }
+}

@@ -1,0 +1,688 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AIGov local-reference compatibility snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "snapshot_date",
+    "scope",
+    "core_repository",
+    "entries",
+    "bundled_entries",
+    "case_study",
+    "blocked_diagnostic"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "snapshot_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "core_repository": {
+      "const": "https://github.com/AIGovDev/aigov-core"
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "category",
+          "repository",
+          "commit",
+          "reference_visibility",
+          "upstream_version",
+          "upstream_revision",
+          "core_revision",
+          "python",
+          "postgres",
+          "outcome",
+          "test_count",
+          "scope",
+          "limitations",
+          "evidence",
+          "source_files",
+          "test_status",
+          "upstream_submission",
+          "independent_evaluation",
+          "production_tested"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "repository": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://github[.]com/"
+          },
+          "commit": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "reference_visibility": {
+            "const": "public"
+          },
+          "upstream_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "upstream_revision": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "core_revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "python": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "postgres": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "outcome": {
+            "type": "string",
+            "minLength": 1
+          },
+          "test_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "limitations": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "path",
+                "url",
+                "blob_sha"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://github[.]com/"
+                },
+                "blob_sha": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{40}$"
+                }
+              }
+            }
+          },
+          "source_files": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "path",
+                "url",
+                "blob_sha"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://github[.]com/"
+                },
+                "blob_sha": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{40}$"
+                }
+              }
+            }
+          },
+          "test_status": {
+            "const": "reported_pass_public_evidence"
+          },
+          "upstream_submission": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "url",
+              "status",
+              "checked_date"
+            ],
+            "properties": {
+              "url": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uri",
+                    "pattern": "^https://github[.]com/"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "status": {
+                "enum": [
+                  "open_pr",
+                  "open_issue",
+                  "unanswered_question",
+                  "no_replies_discussion",
+                  "not_submitted",
+                  "closed",
+                  "merged",
+                  "answered",
+                  "unknown_status"
+                ]
+              },
+              "checked_date": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          },
+          "independent_evaluation": {
+            "const": false
+          },
+          "production_tested": {
+            "const": false
+          }
+        }
+      }
+    },
+    "bundled_entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "point",
+          "id",
+          "name",
+          "upstream_version",
+          "upstream_revision",
+          "source_pin_url",
+          "core_revision",
+          "runtime",
+          "test_count",
+          "outcome",
+          "scope",
+          "limitations",
+          "archive",
+          "archive_sha256",
+          "reviewed_archive_sha256",
+          "result_evidence_path",
+          "new_code_license",
+          "prior_harness_notice",
+          "test_status",
+          "upstream_submission",
+          "independent_evaluation",
+          "production_tested"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "point": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 27
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "upstream_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "upstream_revision": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_pin_url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "core_revision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40}$"
+          },
+          "runtime": {
+            "type": "string",
+            "minLength": 1
+          },
+          "test_count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "outcome": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "limitations": {
+            "type": "string",
+            "minLength": 1
+          },
+          "archive": {
+            "type": "string",
+            "pattern": "^example-[0-9]{2}-[a-z0-9-]+[.]tar[.]gz$"
+          },
+          "archive_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "reviewed_archive_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "result_evidence_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "new_code_license": {
+            "const": "AGPL-3.0-only"
+          },
+          "prior_harness_notice": {
+            "type": "string",
+            "minLength": 1
+          },
+          "test_status": {
+            "const": "local_test_pass_package_verified"
+          },
+          "upstream_submission": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "url",
+              "status",
+              "checked_date"
+            ],
+            "properties": {
+              "url": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uri"
+              },
+              "status": {
+                "enum": [
+                  "not_submitted",
+                  "open_issue",
+                  "open_pr",
+                  "unanswered_question",
+                  "no_replies_discussion",
+                  "closed",
+                  "merged",
+                  "answered",
+                  "unknown_status"
+                ]
+              },
+              "checked_date": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          },
+          "independent_evaluation": {
+            "const": false
+          },
+          "production_tested": {
+            "const": false
+          }
+        }
+      }
+    },
+    "case_study": {
+      "type": "object",
+      "required": [
+        "point",
+        "id",
+        "name",
+        "upstream_version",
+        "upstream_revision",
+        "source_pin_url",
+        "core_revision",
+        "runtime",
+        "test_count",
+        "outcome",
+        "scope",
+        "limitations",
+        "archive",
+        "archive_sha256",
+        "reviewed_archive_sha256",
+        "result_evidence_path",
+        "new_code_license",
+        "prior_harness_notice",
+        "test_status",
+        "upstream_submission",
+        "independent_evaluation",
+        "production_tested"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "point": {
+          "const": 29
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "upstream_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "upstream_revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_pin_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "core_revision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "runtime": {
+          "type": "string",
+          "minLength": 1
+        },
+        "test_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "outcome": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limitations": {
+          "type": "string",
+          "minLength": 1
+        },
+        "archive": {
+          "type": "string",
+          "pattern": "^example-[0-9]{2}-[a-z0-9-]+[.]tar[.]gz$"
+        },
+        "archive_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "reviewed_archive_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "result_evidence_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "new_code_license": {
+          "const": "AGPL-3.0-only"
+        },
+        "prior_harness_notice": {
+          "type": "string",
+          "minLength": 1
+        },
+        "test_status": {
+          "const": "local_test_pass_package_verified"
+        },
+        "upstream_submission": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "url",
+            "status",
+            "checked_date"
+          ],
+          "properties": {
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri"
+            },
+            "status": {
+              "enum": [
+                "not_submitted",
+                "open_issue",
+                "open_pr",
+                "unanswered_question",
+                "no_replies_discussion",
+                "closed",
+                "merged",
+                "answered",
+                "unknown_status"
+              ]
+            },
+            "checked_date": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        },
+        "independent_evaluation": {
+          "const": false
+        },
+        "production_tested": {
+          "const": false
+        }
+      }
+    },
+    "blocked_diagnostic": {
+      "type": "object",
+      "required": [
+        "point",
+        "name",
+        "upstream_version",
+        "source_pin_url",
+        "runtime",
+        "outcome",
+        "scope",
+        "limitations",
+        "archive",
+        "archive_sha256",
+        "reviewed_archive_sha256",
+        "result_evidence_path",
+        "new_code_license",
+        "diagnostic_status",
+        "integrated_core_tests",
+        "clean_reproductions",
+        "upstream_submission",
+        "known_upstream_issue"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "point": {
+          "const": 16
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "upstream_version": {
+          "const": "2.4.2"
+        },
+        "source_pin_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "runtime": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outcome": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limitations": {
+          "type": "string",
+          "minLength": 1
+        },
+        "archive": {
+          "const": "diagnostic-16-clearml-offline.tar.gz"
+        },
+        "archive_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "reviewed_archive_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "result_evidence_path": {
+          "const": "results.txt"
+        },
+        "new_code_license": {
+          "const": "AGPL-3.0-only"
+        },
+        "diagnostic_status": {
+          "const": "blocked_native_sdk"
+        },
+        "integrated_core_tests": {
+          "const": 0
+        },
+        "clean_reproductions": {
+          "const": 3
+        },
+        "upstream_submission": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "url",
+            "checked_date"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "not_submitted",
+                "open_issue",
+                "closed",
+                "unknown_status"
+              ]
+            },
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri"
+            },
+            "checked_date": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        },
+        "known_upstream_issue": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "url",
+            "reproduction_comment",
+            "maintenance_comment",
+            "status",
+            "checked_date"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "reproduction_comment": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maintenance_comment": {
+              "type": "string",
+              "format": "uri"
+            },
+            "status": {
+              "const": "fix_announced_for_next_release"
+            },
+            "checked_date": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        }
+      }
+    }
+  }
+}
