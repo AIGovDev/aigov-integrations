@@ -2,7 +2,7 @@
 0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0  ./LICENSE-CODE
 46c1a686948e41b6462352b5720637cf2f1c9ad9407ca91aac2d3e179d674fc1  ./ML-LIFECYCLE.md
 1f2d4dedcce5dc7be3681c46bfbf634901dd9027b1e3c63a6e6cdf1be7c0f9ca  ./NOTICE.md
-b516c8dc0b4b604e00856cc46a6493e1e217c0d7d4daf153f10c16b296805ad0  ./README.md
+d6c5f8067cbf1ea3d7196baad03f44865af2dcaac2addec6b2ca26e6f0746fc9  ./README.md
 5899cd0c212b63de3d03c7028a9d56ae46a0065501a80f35666245602ebcaced  ./catalog.py
 5b00cf1e02c0789703060592c606014bebab3e4458fb3368a397554edb247d18  ./compatibility.json
 6fa0f97210524ed8aaf6fbe7906c8f73a5cf8d3c107d304d3335822db1871395  ./compatibility.schema.json
@@ -35,3 +35,10 @@ fffd4e5532360f03533380883590cac1b06ff3880d9fd598e59f56967a4b0e35  ./example-24-d
 87468e2b9a65e36af357e1f46b97f99a8c1007d282c1863041a7defb36149972  ./example-27-buildkite.tar.gz
 a149cb57469fe583de44b6332fdd93d688bd7472117f04f257e28fb12e7f9753  ./example-29-ml-lifecycle.tar.gz
 0b353bc82f803640fcc39a9a26180a0278cb51fb9eec2ba38b9c3363e0a22580  ./test_catalog.py
+85ad9b2d9a60bc335cb992c1635ca2f03795c347c5b8d0c135040d930b0652db  ./AGENT_RUNTIME_REFERENCES.md
+1881c943edb53149b07ce180eadb7d17027b8c22d41e47ac481b3068d9b2bd42  ./agent-ref-crew-nemo.tar.gz
+06384c3ffba2baac73e30ec79a067a29e5eaea6266f1da15afc19c38dfe57040  ./agent-ref-lang-frameworks.tar.gz
+47b392e733d8668b8c51805bdc5f986db58ef9ef00fec228c9b313525c312bbb  ./agent-ref-observers-sdk.tar.gz
+943751730aed7086b2f46bc25a61bea5e5a6122bfcaf24db8d627d7a3c222e84  ./agent-ref-promptfoo.tar.gz
+4918eb3c3f00cbd3df97ddba9bd786f7b0ae2db409044cb43dce96588a5646ae  ./agent-ref-pydantic-vercel.tar.gz
+cf23bfb524cdf07609e7766f6135a3d702258dca12dbeba2d66f4d5ade09625c  ./agent-ref-sdk-tools.tar.gz
