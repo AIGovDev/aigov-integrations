@@ -1,0 +1,73 @@
+{
+  "core_source_ref": "91fe058cf9df44a9b85f0348c59ae8dc7dc69ffd",
+  "core_binary_sha256": "1e22e22af1af6a5fcbd91b9b0c2cec72db2beb8570801353444b49a4990606c9",
+  "newman_version": "6.2.3",
+  "collection_sha256": "7622d6ccdc4abe8201135336c3395722ef7fc50fee5d9c4923a396f3be629d5a",
+  "native_core_run": {
+    "exit": 0,
+    "request_stats": {
+      "total": 7,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertion_stats": {
+      "total": 11,
+      "pending": 0,
+      "failed": 0
+    },
+    "failures": 0,
+    "executions": [
+      {
+        "name": "01 Health",
+        "status": 200,
+        "assertions": 1
+      },
+      {
+        "name": "02 Status",
+        "status": 200,
+        "assertions": 1
+      },
+      {
+        "name": "03 Append one synthetic discovery event",
+        "status": 200,
+        "assertions": 2
+      },
+      {
+        "name": "04 Ledger verdict",
+        "status": 200,
+        "assertions": 2
+      },
+      {
+        "name": "05 Export",
+        "status": 200,
+        "assertions": 2
+      },
+      {
+        "name": "06 Verify ledger",
+        "status": 200,
+        "assertions": 2
+      },
+      {
+        "name": "07 Reject wrong token",
+        "status": 401,
+        "assertions": 1
+      }
+    ]
+  },
+  "local_canary_guard": {
+    "calls_received": 0,
+    "exit": 0,
+    "request_stats": {
+      "total": 0,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertion_stats": {
+      "total": 0,
+      "pending": 0,
+      "failed": 0
+    },
+    "failures": 0,
+    "executions": []
+  }
+}
