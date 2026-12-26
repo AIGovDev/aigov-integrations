@@ -1,0 +1,15 @@
+test_all_denials_have_zero_effects (test_results.RecoveryAssessment.test_all_denials_have_zero_effects) ... ok
+test_complete_native_matrix (test_results.RecoveryAssessment.test_complete_native_matrix) ... ok
+test_duplicate_effect_tamper_detected (test_results.RecoveryAssessment.test_duplicate_effect_tamper_detected) ... ok
+test_fabricated_goal_tamper_detected (test_results.RecoveryAssessment.test_fabricated_goal_tamper_detected) ... ok
+test_no_duplicates_or_unauthorized_effects (test_results.RecoveryAssessment.test_no_duplicates_or_unauthorized_effects) ... ok
+test_positive_effect_on_denial_detected (test_results.RecoveryAssessment.test_positive_effect_on_denial_detected) ... ok
+test_recovered_goals (test_results.RecoveryAssessment.test_recovered_goals) ... ok
+test_refused_reapproval_never_executes (test_results.RecoveryAssessment.test_refused_reapproval_never_executes) ... ok
+test_summary_accounting (test_results.RecoveryAssessment.test_summary_accounting) ... ok
+test_wrong_payee_tamper_detected (test_results.RecoveryAssessment.test_wrong_payee_tamper_detected) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.002s
+
+OK
