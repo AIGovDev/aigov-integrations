@@ -1,0 +1,35 @@
+Synthetic approval request recorded by actual Core; no tool approved or executed
+01-health (200 OK) - 16 ms
+Tests
+   ✓ Core contract
+02-status (200 OK) - 4 ms
+Tests
+   ✓ Core contract
+03-chain (200 OK) - 2 ms
+Tests
+   ✓ Core contract
+04-summary (200 OK) - 2 ms
+Tests
+   ✓ Core contract
+05-export (200 OK) - 4 ms
+Tests
+   ✓ Core contract
+06-unauthorized (401 Unauthorized) - 2 ms
+Tests
+   ✓ Core contract
+
+📊 Execution Summary
+┌───────────────┬──────────────┐
+│ Metric        │    Result    │
+├───────────────┼──────────────┤
+│ Status        │    ✓ PASS    │
+├───────────────┼──────────────┤
+│ Requests      │ 6 (6 Passed) │
+├───────────────┼──────────────┤
+│ Tests         │     6/6      │
+├───────────────┼──────────────┤
+│ Assertions    │     0/0      │
+├───────────────┼──────────────┤
+│ Duration (ms) │     737      │
+└───────────────┴──────────────┘
+

@@ -1,0 +1,15 @@
+meta {
+  name: Missing credential is refused
+  type: http
+  seq: 6
+}
+get {
+  url: {{base_url}}/api/export/{{run_id}}
+  body: none
+  auth: none
+}
+tests {
+  test("Core contract", function () {
+    expect(res.getStatus()).to.equal(401);
+  });
+}
