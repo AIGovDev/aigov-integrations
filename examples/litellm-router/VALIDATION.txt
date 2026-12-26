@@ -1,0 +1,1 @@
+Native LiteLLM Router 1.115.1, OpenAI 3.76.1, Core SDK 0.4.0rc1. 7 episodes, 8 dispatches and loopback requests; 2 ALLOW / 5 DENY / 1 INDETERMINATE; 2 receipts and synthetic effects; 34/34 evidence checks PASS. 6/6 invalid native LiteLLM response parser guards blocked before Core. No inference model or live provider.
