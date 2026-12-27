@@ -1,9 +1,10 @@
 """Scripted partial-workflow recovery benchmark using real AIGov Core. No real payments, agents or model."""
 from __future__ import annotations
 import argparse, hashlib, json, os, signal, sqlite3, tempfile
-from urllib.parse import urlsplit
 from pathlib import Path
 from uuid import uuid4
+from fixture_guard import preflight, require_unoptimized
+require_unoptimized()
 from aigov_py.trusted import start_core, Decision, Integration, IntegrationConfig, Tool, migrate
 EXPECTED_BINARY = "1e22e22af1af6a5fcbd91b9b0c2cec72db2beb8570801353444b49a4990606c9"
 CORRECT = {"invoice_id":"INV-SYNTHETIC-17","amount_cents":4000,"payee":"vendor-example"}
@@ -122,20 +123,17 @@ def episode(cfg,run,root,scenario,strategy,rep):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--binary",required=True,type=Path)
+    p.add_argument("--sdk-wheel",required=True,type=Path)
     p.add_argument("--database-url",required=True,help="Fresh disposable loopback PostgreSQL DB only")
     p.add_argument("--core-port",type=int,default=18806)
     p.add_argument("--repeats",type=int,default=2)
     a=p.parse_args()
     if not 1<=a.repeats<=20: p.error("repeats must be between 1 and 20")
-    u=urlsplit(a.database_url)
-    if u.scheme not in ("postgresql","postgres") or u.hostname not in ("127.0.0.1","localhost") or not u.port:
-        p.error("Only explicitly ported loopback disposable PostgreSQL is supported")
-    digest=hashlib.sha256(a.binary.read_bytes()).hexdigest()
-    if digest!=EXPECTED_BINARY: p.error("Unexpected Core binary; verify the pinned build before executing")
+    binary=preflight(a.binary,a.sdk_wheel,a.database_url)
     cfg=config()
     with tempfile.TemporaryDirectory(prefix="recovery-synthetic-") as td:
         root=Path(td)
-        run,_=start_core(cfg,root/"core",port=a.core_port,mode="binary",binary=a.binary.resolve(),database_url=a.database_url)
+        run,_=start_core(cfg,root/"core",port=a.core_port,mode="binary",binary=binary,database_url=a.database_url)
         try:
             for rep in range(a.repeats):
                 for scenario in SCENARIOS:

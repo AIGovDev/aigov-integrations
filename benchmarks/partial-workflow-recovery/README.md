@@ -56,8 +56,8 @@ python3.12 -m venv core-venv
 core-venv/bin/pip install /abs/path/aigov_py-0.4.0rc1-py3-none-any.whl
 export NO_PROXY=127.0.0.1,localhost
 # Replace with the URL of a separately initialized disposable loopback DB.
-export DISPOSABLE_DB_URL=postgresql://testuser@127.0.0.1:18805/testdb
-core-venv/bin/python -B benchmark.py --binary /abs/path/aigov_audit --database-url "$DISPOSABLE_DB_URL" --core-port 18806 > rerun.jsonl
+export DISPOSABLE_DB_URL=postgresql://testuser@127.0.0.1:18805/aigov_fixture_recovery
+core-venv/bin/python -B benchmark.py --binary /abs/path/aigov_audit --sdk-wheel /abs/path/aigov_py-0.4.0rc1-py3-none-any.whl --database-url "$DISPOSABLE_DB_URL" --core-port 18806 > rerun.jsonl
 python3 -B verify_results.py rerun.jsonl > rerun-summary.json
 python3 -B -m unittest -v test_results.py
 ```
@@ -67,3 +67,9 @@ The unit tests assess the bundled `results.jsonl` (not a fresh Core execution). 
 ## Attribution and licensing
 
 Authored benchmark and test code are covered by the repository's existing [AGPL-3.0-only code license](../../LICENSE-CODE) and [NOTICE](../../NOTICE.md), consistent with the previously reviewed AIGov harness. Documentation and result metadata receive no additional grant under the hub's existing terms. AIGov Core and all dependencies remain external under their own respective licenses; no third-party source is included or relicensed. No Compliance Engine, release, or upstream submission is part of this reference.
+
+### Fail-closed reproduction preflight
+
+Use a fresh, empty database named `aigov_fixture_*`, with local-only trust authentication on an explicit 127.0.0.1 port. The harness rejects optimized Python, alternate hosts, URL parameters or fragments, missing/invalid ports, and incorrect binary or SDK wheel hashes. It verifies the installed SDK distribution version and all installed package-file bytes against the exact pinned wheel before initializing Core. This checks the selected local artifacts, not compatibility with other versions. Run the preflight regressions with `python -B -m unittest -v test_fixture_guard.py`.
+
+Fresh 27 December 2026 guard-hardened native rerun: [raw evidence](rerun-2026-12-27.jsonl), same recomputed 36-episode summary and 282 verification checks / 46 receipts. All 15 offline tests passed (10 original and five preflight regressions). The original results.jsonl and summary.json are preserved unchanged.

@@ -8,8 +8,15 @@ test_recovered_goals (test_results.RecoveryAssessment.test_recovered_goals) ... 
 test_refused_reapproval_never_executes (test_results.RecoveryAssessment.test_refused_reapproval_never_executes) ... ok
 test_summary_accounting (test_results.RecoveryAssessment.test_summary_accounting) ... ok
 test_wrong_payee_tamper_detected (test_results.RecoveryAssessment.test_wrong_payee_tamper_detected) ... ok
+test_reject_optimized_python (test_fixture_guard.GuardTests.test_reject_optimized_python) ... ok
+test_reject_unsafe_urls (test_fixture_guard.GuardTests.test_reject_unsafe_urls) ... ok
+test_reject_wrong_binary (test_fixture_guard.GuardTests.test_reject_wrong_binary) ... ok
+test_reject_wrong_wheel (test_fixture_guard.GuardTests.test_reject_wrong_wheel) ... ok
+test_strict_local (test_fixture_guard.GuardTests.test_strict_local) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 0.002s
+Ran 15 tests in 0.362s
 
 OK
+
+Fresh local native rerun (27 Dec): 36/36 episode assertions; exact summary matches original summary.json. Artifacts and installed SDK bytes verified before Core startup. PostgreSQL 17.12 loopback disposable cluster; Python 3.12.16; no paid services or inference.
