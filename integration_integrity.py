@@ -128,24 +128,32 @@ def verify_manifest(root,path):
     return len(manifest)
 
 def render(data):
-    """Render a snapshot, not a live merge or upstream status assertion."""
+    """Render a verified repository snapshot, not an upstream adoption claim."""
     from urllib.parse import quote
     def cell(text):
         return str(text).replace("|", r"\|").replace("\n", " ")
-    lines=["# Pending integration proposals","",
-      "Snapshot: "+data["snapshot"]+". These PR heads were open/unmerged at that date. Check each live PR for subsequent updates. Integrity checks are not a native runtime rerun.","",
-      "For already published references in this hub, see the [published compatibility inventory](COMPATIBILITY.md). This separate pending index does not claim independent evaluation, production use or upstream approval.","",
-      "| PR / snapshot | Scope | Recorded local validation | Limits |","| --- | --- | --- | --- |"]
-    for row in data["entries"]:
-        label=f"#{row['number']} {row['title']}"
-        candidates=[f for f in row["files"] if f["path"] not in SHARED]
-        docs=[f for f in candidates if f["path"].endswith(".md")]
-        best=(docs or candidates)[0]["path"]
-        link=f"{REPO}/blob/{row['head_sha']}/{quote(best,safe='/')}"
-        status="Draft" if row["status"]=="draft_unmerged" else "Open"
-        lines.append(f"| [{cell(label)}]({REPO}/pull/{row['number']}) • {status} • [source snapshot]({link}) | {cell(row['scope'])} | {cell(row['results'])} | {cell(row['review'])} |")
-    lines += ["","Historical snapshots are immutable. If a candidate changes, update its pin and outcomes following review; a mismatch is a failed check, not permission to silently regenerate checksums.",
-      "", "For exact commit and per-file SHA256/Git-blob hashes, see [pending-integrations.json](pending-integrations.json).",""]
+    lines=["# Additional integration references","",
+      "Snapshot: "+data["snapshot"]+". Main commit: `"+data["base_commit"]+"`. Check each live PR for subsequent updates. Integrity checks are not a native runtime rerun.","",
+      "The original [published compatibility inventory](COMPATIBILITY.md) remains unchanged. This additional index distinguishes merged hub references from pending proposals. Neither status claims independent evaluation, production use or upstream approval.",""]
+    for merged,heading in ((True,"Merged into the AIGov hub"),(False,"Open or draft proposals")):
+        subset=[r for r in data["entries"] if (r["status"]=="merged")==merged]
+        lines.extend(["## "+heading,""])
+        if not subset:
+            lines.extend(["No entries at this snapshot.",""])
+            continue
+        lines.extend(["| PR / snapshot | Scope | Recorded local validation | Limits |","| --- | --- | --- | --- |"])
+        for row in subset:
+            label=f"#{row['number']} {row['title']}"
+            candidates=[f for f in row["files"] if f["path"] not in SHARED]
+            docs=[f for f in candidates if f["path"].endswith(".md")]
+            best=(docs or candidates)[0]["path"]
+            link=f"{REPO}/blob/{row['head_sha']}/{quote(best,safe='/')}"
+            status=("["+row["merge_commit_sha"][:7]+"]("+REPO+"/commit/"+row["merge_commit_sha"]+")"
+                    if merged else ("Draft" if row["status"]=="draft_unmerged" else "Open"))
+            lines.append(f"| [{cell(label)}]({REPO}/pull/{row['number']}) • {status} • [source snapshot]({link}) | {cell(row['scope'])} | {cell(row['results'])} | {cell(row['review'])} |")
+        lines.append("")
+    lines += ["Historical snapshots are immutable. If a candidate changes, update its pin and outcomes following review; a mismatch is a failed check, not permission to silently regenerate checksums.",
+      "", "For exact commit, merge commit and per-file SHA256/Git-blob hashes, see [pending-integrations.json](pending-integrations.json). The historical filename also accommodates future pending entries.",""]
     return "\n".join(lines)
 
 def validate_metadata(data):
@@ -158,12 +166,13 @@ def validate_metadata(data):
     seen=set()
     last=0
     for row in data["entries"]:
-        need(set(row)=={"number","head_sha","base_sha","url","title","files","scope","results","review","status","remote_ci","production_tested","independent_evaluation"},"invalid entry fields")
+        need(set(row)=={"number","head_sha","base_sha","merge_commit_sha","url","title","files","scope","results","review","status","remote_ci","production_tested","independent_evaluation"},"invalid entry fields")
         i=row["number"]
         need(type(i) is int and i>last and row["url"]==REPO+"/pull/"+str(i),"invalid PR identity")
         last=i
         need(HEX40.fullmatch(row["base_sha"]) and HEX40.fullmatch(row["head_sha"]),"invalid PR commit")
-        need(row["status"] in ("open_unmerged","draft_unmerged") and row["remote_ci"] in ("not_run_at_snapshot","static_only_verified_at_snapshot","static_pending_at_snapshot"),"unsupported status")
+        need(row["status"] in ("merged","open_unmerged","draft_unmerged") and row["remote_ci"] in ("not_run_at_snapshot","static_only_verified_at_snapshot","static_pending_at_snapshot"),"unsupported status")
+        need((row["status"]=="merged" and isinstance(row["merge_commit_sha"],str) and HEX40.fullmatch(row["merge_commit_sha"])) or (row["status"]!="merged" and row["merge_commit_sha"] is None),"inconsistent merge pin")
         need(row["independent_evaluation"] is False and row["production_tested"] is False,"unsupported claim")
         for field in ("title","scope","results","review"):
             need(isinstance(row[field],str) and 0<len(row[field])<=2000,"missing evidence limitations")
@@ -183,7 +192,7 @@ def validate_tree(root,data,require_all=False):
         candidates=[f for f in row["files"] if f["path"] not in SHARED]
         exists=[(root/f["path"]).exists() or (root/f["path"]).is_symlink() for f in candidates]
         if not any(exists):
-            need(not require_all,f"missing PR #{row['number']} in strict overlay")
+            need(not require_all and row["status"]!="merged",f"missing PR #{row['number']} in strict or merged overlay")
             continue
         need(all(exists),f"partial PR #{row['number']} files")
         groups+=1

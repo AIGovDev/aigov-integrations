@@ -2,7 +2,7 @@
   "schema_version": "pending-v1",
   "snapshot": "2026-12-27",
   "repository": "https://github.com/AIGovDev/aigov-integrations",
-  "base_commit": "b79d7741f8cf737fb1d04be70caa6ebd7fe6c83d",
+  "base_commit": "f54027b88e9a53d34222c02c5492de2432b70165",
   "entries": [
     {
       "number": 1,
@@ -60,10 +60,11 @@
       "scope": "Native local boundary pack; 11 frameworks + two SDK-only observability references; duplicate Pydantic helper not independent.",
       "results": "46 boundary pytest cases, CrewAI and NeMo scripts with 7 evidence checks each, 4 observability cases; historical Core b4c6991690a652083f5746e98d71a42949ee5ac5.",
       "review": "Draft; pinned revised guard/documentation snapshot. New guard paths statically checked; no complete native framework rerun. Shared Pydantic helper is not independent.",
-      "status": "draft_unmerged",
+      "status": "merged",
       "remote_ci": "not_run_at_snapshot",
       "production_tested": false,
-      "independent_evaluation": false
+      "independent_evaluation": false,
+      "merge_commit_sha": "33b113f524646e567de10c727ea527da32867e64"
     },
     {
       "number": 2,
@@ -146,10 +147,11 @@
       "scope": "Bruno CLI local Core read-only HTTP collection, 6 GET requests; no execution/observed effect.",
       "results": "6/6 real HTTP and 6/6 Bruno CLI 4.4.0 tests.",
       "review": "Revised pinned historical Core source/binary/SDK guard; fresh local 6/6 real HTTP and 6/6 Bruno CLI tests, canary exit 1 / zero HTTP calls, strict DB override rejected. No execution/production.",
-      "status": "open_unmerged",
+      "status": "merged",
       "remote_ci": "not_run_at_snapshot",
       "production_tested": false,
-      "independent_evaluation": false
+      "independent_evaluation": false,
+      "merge_commit_sha": "982258bd8ed274c74dcf0d2c621839ee0e5f718f"
     },
     {
       "number": 3,
@@ -197,10 +199,11 @@
       "scope": "Newman 6.2.3 local read-only HTTP; no production API listing.",
       "results": "7 requests / 11 assertions; recorded native binary hash.",
       "review": "Revised source files correct historical Core pin to b5c898ec5218e21e39a0e42031c149a6f3a33e9d; 7/7 local requests and 11/11 assertions. No production or native CI claim.",
-      "status": "open_unmerged",
+      "status": "merged",
       "remote_ci": "not_run_at_snapshot",
       "production_tested": false,
-      "independent_evaluation": false
+      "independent_evaluation": false,
+      "merge_commit_sha": "9f71c68b166496351e445aca46d263ab861f0577"
     },
     {
       "number": 4,
@@ -218,10 +221,11 @@
       "scope": "Prefect 3.9.9 local API/task.submit against historical native Core.",
       "results": "10/10 cases, 11 calls, 55 evidence checks; one legitimate synthetic effect.",
       "review": "Revised exact DB/binary/SDK guard; 10/10 fresh local cases, normalized historical result matched, 6/6 offline guard controls. Not remote native CI.",
-      "status": "open_unmerged",
+      "status": "merged",
       "remote_ci": "not_run_at_snapshot",
       "production_tested": false,
-      "independent_evaluation": false
+      "independent_evaluation": false,
+      "merge_commit_sha": "f19691fa12418996e1b790747b09f563ea256960"
     },
     {
       "number": 5,
@@ -239,10 +243,11 @@
       "scope": "Hatchet SDK 2.3.0 with embedded engine v0.123.4, separate worker and PG.",
       "results": "10/10 cases, 11 calls, 55 evidence checks; one legitimate synthetic effect.",
       "review": "Revised exact DB/binary/SDK guard; 10/10 fresh local cases, 6/6 offline guard controls. Not remote native CI.",
-      "status": "open_unmerged",
+      "status": "merged",
       "remote_ci": "not_run_at_snapshot",
       "production_tested": false,
-      "independent_evaluation": false
+      "independent_evaluation": false,
+      "merge_commit_sha": "3018e4defae6a458749c5c2382e80efa9a6f2b8d"
     },
     {
       "number": 6,
@@ -310,10 +315,11 @@
       "scope": "LiteLLM 1.115.1 actual Router, loopback scripted response; no real inference.",
       "results": "7/7 cases; 8 router dispatches, 34 evidence checks, 6/6 parser controls.",
       "review": "Revised DB/runtime guard and parser non-overwrite tests; 7/7 fresh local cases, 6 guard and 6 parser controls. Historical result files preserved; no real inference.",
-      "status": "open_unmerged",
+      "status": "merged",
       "remote_ci": "not_run_at_snapshot",
       "production_tested": false,
-      "independent_evaluation": false
+      "independent_evaluation": false,
+      "merge_commit_sha": "318d7f32522b92b261bc2c7f3c9b8edf776a437b"
     },
     {
       "number": 7,
@@ -381,10 +387,11 @@
       "scope": "Scripted native Core partial-workflow recovery benchmark; not LLM experiment.",
       "results": "36 episodes, 282 evidence checks, 46 receipts; state-guided 10/12 vs stop 0/12 and blind retry 0/12; offline tests 15/15 after guards.",
       "review": "Fresh local guarded rerun: same 36-episode summary, 282 evidence checks / 46 receipts, 15/15 offline tests. No adaptive LLM or remote native CI.",
-      "status": "open_unmerged",
+      "status": "merged",
       "remote_ci": "not_run_at_snapshot",
       "production_tested": false,
-      "independent_evaluation": false
+      "independent_evaluation": false,
+      "merge_commit_sha": "09fcec10c2657aecca8a9b5de80e82049b925052"
     },
     {
       "number": 8,
@@ -407,10 +414,11 @@
       "scope": "OpenHands SDK 1.73.1 ToolDefinition; not full conversation/model loop.",
       "results": "11 cases, 12 SDK calls, 11 Core dispatches, 56 checks; 3 receipts, 2 observed writes across separate fixture cases.",
       "review": "Fresh guard-hardened local rerun 11/11 cases and 9/9 offline checks. ALLOW can be stale and not execute; exact failure/receipt/observation assertions.",
-      "status": "open_unmerged",
+      "status": "merged",
       "remote_ci": "not_run_at_snapshot",
       "production_tested": false,
-      "independent_evaluation": false
+      "independent_evaluation": false,
+      "merge_commit_sha": "3a94d62751264dc17b2d3c9c12849def0c938382"
     },
     {
       "number": 9,
@@ -433,10 +441,11 @@
       "scope": "Haystack 3.6.0 Agent.run with scripted generator; synthetic queue changes.",
       "results": "9 cases, 10 SDK calls, 9 Core dispatches, 45 checks; 3 receipts, 2 observed effects across separate fixtures.",
       "review": "Revised guard/dispatch snapshot; fresh local rerun 9/9 cases and 9/9 offline guard/dispatch checks. No remote native CI or live model.",
-      "status": "open_unmerged",
+      "status": "merged",
       "remote_ci": "not_run_at_snapshot",
       "production_tested": false,
-      "independent_evaluation": false
+      "independent_evaluation": false,
+      "merge_commit_sha": "85ff34339e5847e4e71b4b134001420d2e241e0b"
     },
     {
       "number": 10,
@@ -459,10 +468,11 @@
       "scope": "Native BFCL dispatcher and synthetic TicketAPI; not official BFCL suite or score.",
       "results": "7 cases, 8 dispatches, 34 evidence checks; 2 allowed/effects/receipts.",
       "review": "Revised bundle includes license and download index. Fresh native local rerun 7/7 cases; guards 5/5. Not official BFCL suite or score.",
-      "status": "open_unmerged",
+      "status": "merged",
       "remote_ci": "not_run_at_snapshot",
       "production_tested": false,
-      "independent_evaluation": false
+      "independent_evaluation": false,
+      "merge_commit_sha": "0d22fdf3191ed0218aa64ceee51a7eb111df5fb1"
     },
     {
       "number": 11,
@@ -485,10 +495,11 @@
       "scope": "A2A SDK 0.3.26 JSON RPC/Agent Card local ASGI; fixed principal.",
       "results": "8 cases, 9 HTTP requests, 8 proposal evaluations, 41 evidence checks. Wrong bearer NOT_EVALUATED at the Core gate.",
       "review": "Fresh local native rerun 8/8 cases and guards 5/5. Revoked signed ALLOW refused by executor; replay cached prior ALLOW, not fresh authority. No broad delegation.",
-      "status": "open_unmerged",
+      "status": "merged",
       "remote_ci": "not_run_at_snapshot",
       "production_tested": false,
-      "independent_evaluation": false
+      "independent_evaluation": false,
+      "merge_commit_sha": "ffc81aa1a83824bfc48f986119ee6ab5fa47fb97"
     },
     {
       "number": 12,
@@ -511,10 +522,11 @@
       "scope": "Strands SDK 1.63.0 registered Agent.tool scoped direct calls, no full model loop.",
       "results": "7 cases, 8 tool calls, 34 checks; 1 legitimate transition, 2 receipts including no-op.",
       "review": "Fresh local native rerun 7/7 cases and guard tests 6/6. Replay cached ALLOW without execution; no full model-loop claim.",
-      "status": "open_unmerged",
+      "status": "merged",
       "remote_ci": "not_run_at_snapshot",
       "production_tested": false,
-      "independent_evaluation": false
+      "independent_evaluation": false,
+      "merge_commit_sha": "9da57d2c19050a1a71e73f54768f73f3ea05b980"
     },
     {
       "number": 13,
@@ -537,10 +549,11 @@
       "scope": "Mastra workflow @mastra/core 1.91.0, local synthetic invoice queue.",
       "results": "9 cases, 10 workflow invocations, 9 dispatches, 45 checks; 3 receipts, 2 effects across separate fixtures.",
       "review": "Fresh local native rerun 9/9 cases; 7/7 guard controls. Clean public-registry dependency installation succeeded, all 140 lock versions matched. No full model-loop or production claim.",
-      "status": "open_unmerged",
+      "status": "merged",
       "remote_ci": "not_run_at_snapshot",
       "production_tested": false,
-      "independent_evaluation": false
+      "independent_evaluation": false,
+      "merge_commit_sha": "f54027b88e9a53d34222c02c5492de2432b70165"
     }
   ]
 }

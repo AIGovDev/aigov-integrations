@@ -76,6 +76,10 @@ class IntegrityTest(unittest.TestCase):
         data=json.loads((pathlib.Path(__file__).parent/"pending-integrations.json").read_text())
         data["entries"][0]["production_tested"]=True
         with self.assertRaisesRegex(ValueError,"claim"):guard.validate_metadata(data)
+    def test_metadata_rejects_invalid_merge_pin(self):
+        data=json.loads((pathlib.Path(__file__).parent/"pending-integrations.json").read_text())
+        data["entries"][0]["merge_commit_sha"]=None
+        with self.assertRaisesRegex(ValueError,"merge pin"):guard.validate_metadata(data)
     def test_metadata_rejects_duplicate_file(self):
         data=json.loads((pathlib.Path(__file__).parent/"pending-integrations.json").read_text())
         data["entries"][1]["files"].append(data["entries"][0]["files"][0])
