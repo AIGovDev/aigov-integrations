@@ -1,9 +1,9 @@
 # A2A proposal authorization reference
 
-[Download the A2A-only reproducibility bundle](example-a2a-proposal-boundary.tar.gz), SHA-256 `02e381fb2e8f82c6115dd687344bf995b12f6759842f49394d1aba907a3b99b7`.
+[Download the A2A-only reproducibility bundle](example-a2a-proposal-boundary.tar.gz), SHA-256 `1106fa5443a0786cf4d88e24bd5bab65e9711af7ccc838116fb376f8307acadd`.
 
-Actual A2A Python SDK 0.3.26 in-process ASGI JSON-RPC endpoint and Agent Card, with a fixed authenticated synthetic caller mapped to a downstream AIGov Core principal. The scoped native Core rerun passed 8/8 cases and 41/41 evidence checks. Both approved and replay fixtures observed one legitimate synthetic SQLite effect; all other fixtures and all control tickets remained unchanged. This is a local reference, not an upstream A2A endorsement or a production/distributed-authority guarantee. No external model inference, OAuth delegation, multi-hop identity authority, or TCP transport was evaluated. See the bundle README and sanitized actual results.
+A2A Python SDK 0.3.26 in-process ASGI JSON-RPC endpoint and Agent Card, fixed authenticated synthetic caller mapped to a downstream AIGov Core principal. Native Core rerun: 8/8 cases, 41/41 evidence checks; guards 5/5. Nine HTTP requests, eight proposal evaluations; bad bearer refused before receiver dispatch (NOT_EVALUATED). Revoked signed ALLOW is refused by executor without effect; replay uses cached prior ALLOW (not a fresh Core decision), executor refuses repeated grant. Approved and replay cases each saw one legitimate effect; controls unchanged. No external inference, TCP transport, production/distributed-authority guarantee or upstream endorsement. See bundle README and sanitized actual results.
 
-Core source revision: `b5c898ec5218e21e39a0e42031c149a6f3a33e9d`. The original broader private review archive checksum was `43d2585b4a33e5797c40d795adfd5b28c507efabb0587fc6e8c452984217c761`; only the A2A scope is republished here.
+Core source revision: `b5c898ec5218e21e39a0e42031c149a6f3a33e9d`. Original broader private review SHA-256 `43d2585b4a33e5797c40d795adfd5b28c507efabb0587fc6e8c452984217c761`. Only A2A scope is republished here.
 
-Authored executable code: AGPL-3.0-only; external dependencies retain their licenses. No upstream source or executable is vendored. See the [hub notice](NOTICE.md).
+Authored executable code: AGPL-3.0-only; unchanged hub license included. External dependencies retain their licenses, no upstream source or executable vendored. Documentation/results receive no additional license grant. See [NOTICE](NOTICE.md).
