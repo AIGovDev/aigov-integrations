@@ -14,7 +14,7 @@ sha=hashlib.sha256(native_binary.read_bytes()).hexdigest()
 expected='1e22e22af1af6a5fcbd91b9b0c2cec72db2beb8570801353444b49a4990606c9'
 if sha!=expected:
     raise RuntimeError("Core binary SHA256 differs from the verified CI artifact; test this separately and do not claim identical provenance")
-results={'core_source_ref':'91fe058cf9df44a9b85f0348c59ae8dc7dc69ffd','core_binary_sha256':sha,'newman_version':subprocess.check_output([newman,'--version'],text=True).strip(),'collection_sha256':hashlib.sha256(collection.read_bytes()).hexdigest()}
+results={'core_source_ref':'b5c898ec5218e21e39a0e42031c149a6f3a33e9d','core_workflow_run':51625865546,'core_artifact_id':17783139163,'core_artifact_sha256':'4374399e414c68e0b489a3bd745d8464cfd7ea5be16da19e3605a8a609af9fc6','core_binary_sha256':sha,'newman_version':subprocess.check_output([newman,'--version'],text=True).strip(),'collection_sha256':hashlib.sha256(collection.read_bytes()).hexdigest()}
 assert results['newman_version']=='6.2.3'
 with tempfile.TemporaryDirectory() as td:
     t=Path(td)

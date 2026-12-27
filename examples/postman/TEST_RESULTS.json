@@ -1,5 +1,8 @@
 {
-  "core_source_ref": "91fe058cf9df44a9b85f0348c59ae8dc7dc69ffd",
+  "core_source_ref": "b5c898ec5218e21e39a0e42031c149a6f3a33e9d",
+  "core_workflow_run": 51625865546,
+  "core_artifact_id": 17783139163,
+  "core_artifact_sha256": "4374399e414c68e0b489a3bd745d8464cfd7ea5be16da19e3605a8a609af9fc6",
   "core_binary_sha256": "1e22e22af1af6a5fcbd91b9b0c2cec72db2beb8570801353444b49a4990606c9",
   "newman_version": "6.2.3",
   "collection_sha256": "7622d6ccdc4abe8201135336c3395722ef7fc50fee5d9c4923a396f3be629d5a",
