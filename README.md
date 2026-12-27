@@ -6,6 +6,7 @@ These examples explore a consistent engineering question: **does a permitted ope
 
 ## Where to start
 
+- [Download once and reproduce a pinned integration](DOWNLOAD-AND-REPRODUCE.md) — a public, SHA-verified Core binary/SDK snapshot for 12 additional reference families; one earlier agent pack retains a distinct historical pin.
 - [Compatibility report](COMPATIBILITY.md) — tested release/version, fixture scope, exact source revision and known gaps for each example.
 - [Bundled local examples](COMPATIBILITY.md#bundled-local-reference-examples) — each downloadable archive includes tested authored source, result summary, exact version pins, and checked manifest.
 - [Machine-readable inventory](compatibility.json) and [schema](compatibility.schema.json).
