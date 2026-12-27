@@ -10,6 +10,7 @@ These examples explore a consistent engineering question: **does a permitted ope
 - [Bundled local examples](COMPATIBILITY.md#bundled-local-reference-examples) — each downloadable archive includes tested authored source, result summary, exact version pins, and checked manifest.
 - [Machine-readable inventory](compatibility.json) and [schema](compatibility.schema.json).
 - [Reproduction case study: data-to-inference evidence boundaries](ML-LIFECYCLE.md) — four independently tested references and a separate newly verified combined local workflow; no production or cluster claim.
+- [Agent ecosystem runtime references](AGENT_RUNTIME_REFERENCES.md) — 11 new locally tested execution-boundary examples and two SDK-only observability references; not official upstream integrations.
 - [AIGov Core native authorization integration guide](https://github.com/AIGovDev/aigov-core/blob/296fc39571f77113e5ef5fee9c41a51b729d9056/examples/agent-reference/INTEGRATION.md).
 
 <!-- integration-checklist:start -->
@@ -51,7 +52,7 @@ These examples explore a consistent engineering question: **does a permitted ope
 
 ## Evidence and scope
 
-The initial snapshot contains eleven previously published standalone repositories checked on 22 December 2026, plus a separate set of verified local reference bundles listed in the compatibility report. The successfully tested integration references use local synthetic fixtures and the same public AIGov Core source revision `296fc39571f77113e5ef5fee9c41a51b729d9056`, not a promise of compatibility with an arbitrary release or branch. The current report checks public repository source and recorded results; it is **not an independent rerun**. It does not treat totals for heterogeneous tests, paired deterministic replay cases and independent controls as a single benchmark.
+The initial snapshot contains eleven previously published standalone repositories checked on 22 December 2026, plus a separate set of verified local reference bundles listed in the compatibility report. The successfully tested references in that initial snapshot use local synthetic fixtures and the same public AIGov Core source revision `296fc39571f77113e5ef5fee9c41a51b729d9056`, not a promise of compatibility with an arbitrary release or branch. The separate agent ecosystem pack uses its own pinned `b4c6991690a652083f5746e98d71a42949ee5ac5` source/SDK and CI artifact (see its reference document). The current report checks public repository source and recorded results; it is **not an independent rerun**. It does not treat totals for heterogeneous tests, paired deterministic replay cases and independent controls as a single benchmark.
 
 These are external reference examples, not official integrations or endorsements by the upstream projects. Upstream issues, PRs and discussions are linked solely to show the distinguishable status of technical community submissions. Publication of our example does not imply that another project approved, reviewed or merged it.
 
