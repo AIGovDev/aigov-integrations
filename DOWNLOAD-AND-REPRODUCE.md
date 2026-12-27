@@ -34,11 +34,11 @@ It creates and tears down its own fresh test database and temporary virtual envi
 
 ## 2. Choose a reference
 
-The following 13 entries correspond to the [merged reference catalog](PENDING-INTEGRATIONS.md). **Twelve use exactly the published binary and/or SDK pins**; the older agent pack uses a distinct build and cannot be substituted without a new reviewed native validation. The downloadable snapshot resolves the runtime acquisition step only; each integration still requires its exact framework dependencies, documented local database and any external source files or tooling. Do not mix package environments or reuse database state.
+The following 13 entries correspond to the [merged reference catalog](PENDING-INTEGRATIONS.md). **All 13 reference groups now have a route to the published snapshot.** Twelve retain their exact prior binary and/or SDK pins; group #1 has six new separately revalidated archive variants. The original #1 archives still require their distinct historical binary and must not be silently substituted. The downloadable snapshot resolves the runtime acquisition step only; each integration still requires its exact framework dependencies, documented local database and any external source files or tooling. Do not mix package environments or reuse database state.
 
 | Hub PR | Reference / original instructions | Runtime route and exact entrypoint |
 |---|---|---|
-| [#1](https://github.com/AIGovDev/aigov-integrations/pull/1) | [Agent ecosystem reference pack (six bundles)](AGENT_RUNTIME_REFERENCES.md) | **Different historical Core build; not compatible as a verified reproduction.** See the separate legacy pin below. |
+| [#1](https://github.com/AIGovDev/aigov-integrations/pull/1) | [Agent ecosystem reference pack (six bundles)](AGENT_RUNTIME_REFERENCES.md) | **New revalidated variant:** [six snapshot-specific archives](AGENT_RUNTIME_REVALIDATED.md). Different historical Core build for the original archives; do not substitute. See the legacy pin below. |
 | [#2](https://github.com/AIGovDev/aigov-integrations/pull/2) | [Bruno](developer-tools/bruno/README.md) | Same binary and wheel. Install Bruno CLI 4.4.0; use exported `CORE_BINARY`, `CORE_WHEEL`, a fresh `bruno_fixture_*` loopback DB via `TEST_DATABASE_URL`, then `python reproduce.py` in the collection directory. |
 | [#3](https://github.com/AIGovDev/aigov-integrations/pull/3) | [Postman/Newman](examples/postman/README.md) | Same binary; no wheel needed by this runner. Install pinned Newman 6.2.3; set `AIGOV_CORE_BIN="$CORE_BINARY"` and documented `NEWMAN_BIN`; run `python3 run-local-tests.py`. |
 | [#4](https://github.com/AIGovDev/aigov-integrations/pull/4) | [Prefect archive](example-prefect-core-gate.tar.gz) | Same binary and wheel. Read extracted README, install its exact lock plus `$CORE_WHEEL`; substitute `$CORE_BINARY` and `$CORE_WHEEL` for the two flags in `test_native.py --hosts prefect`. |
@@ -60,7 +60,7 @@ and archives remain exactly as reviewed. Some packages have distinct Python
 and Node environments. Use new output files for reruns, not the bundled
 historical evidence.
 
-### Legacy agent pack (#1): exact build not currently available from this snapshot
+### Original legacy agent pack (#1): preserved historical evidence
 
 Its recorded native source/SDK is [b4c6991690a652083f5746e98d71a42949ee5ac5](https://github.com/AIGovDev/aigov-core/tree/b4c6991690a652083f5746e98d71a42949ee5ac5), not b5c898ec.
 Original [CI run 51359395517](https://github.com/AIGovDev/aigov-core/actions/runs/51359395517),
@@ -71,9 +71,9 @@ and binary SHA-256
 On 27 December 2026 the authorized artifact download returned HTTP 404;
 this helper does **not** substitute the new binary or alter the guard. Use an
 independently retained exact copy plus the pinned SDK source if available.
-A complete new native rerun against the public b5c898ec snapshot is needed
-before claiming that bundle's compatibility with this download. The existing
-recorded results are unchanged.
+A new native rerun against the public b5c898ec snapshot has now been completed
+in [six additive archive variants](AGENT_RUNTIME_REVALIDATED.md). These do not
+change or retroactively reclassify the existing recorded results.
 
 ## 3. Report your reproduction
 
@@ -88,8 +88,9 @@ production security, legal compliance or upstream endorsement.
 - Public HTTPS download and local-file reuse both passed the exact outer,
   12 internal, binary and wheel digest checks; tampered input was refused
   before extraction and no failed output directory remained.
-- All twelve matching routes were compared to the original immutable evidence
-  pins; the thirteenth retains the separate legacy build and blocker.
+- All twelve directly matching routes were compared to the original immutable
+  evidence pins. The thirteenth now uses separate native-revalidated variants;
+  its historical build remains preserved with the original artifact blocker.
 - The unchanged Postman/Newman fixture (#3) was rerun using the binary from
   this helper's public download: 7/7 requests, 11/11 assertions, zero failures
   and zero HTTP requests reaching the disallowed-base canary.
@@ -97,3 +98,8 @@ production security, legal compliance or upstream endorsement.
   and the existing catalog/integrity tests pass. No fresh native rerun is
   asserted for the other eleven exact-artifact routes merely because the
   download path was verified.
+
+Later on 27 December 2026, [the six replacement-route variants](AGENT_RUNTIME_REVALIDATED.md)
+were freshly validated against the exact published Core snapshot. The original
+archive hashes remain unchanged; the distinct new archives provide the remaining
+route for #1.

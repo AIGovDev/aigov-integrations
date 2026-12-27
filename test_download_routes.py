@@ -63,6 +63,8 @@ class DownloadRoutes(unittest.TestCase):
             self.assertIn(value, guide)
         self.assertNotIn(BINARY, historical)
         self.assertIn("Different historical Core build", guide)
+        self.assertIn("New revalidated variant", guide)
+        self.assertIn("AGENT_RUNTIME_REVALIDATED.md", guide)
         self.assertIn("HTTP 404", guide)
 
     def test_helper_pins_and_tamper_fail_closed(self):
