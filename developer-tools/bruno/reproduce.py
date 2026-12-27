@@ -4,6 +4,8 @@ Run against an EMPTY dedicated local PostgreSQL database only. Never production.
 """
 from pathlib import Path
 import json
+import hashlib
+from importlib.metadata import version
 import os
 import re
 import signal
@@ -17,10 +19,21 @@ from aigov_py.trusted.core import CoreClient, Decision
 
 db_url = os.environ["TEST_DATABASE_URL"]
 parsed = urlparse(db_url)
-if parsed.hostname not in ("127.0.0.1", "localhost", "::1") or not parsed.path.startswith("/bruno_fixture_"):
-    raise SystemExit("Require dedicated loopback PostgreSQL database named bruno_fixture_<unique suffix>")
+if (parsed.scheme != "postgresql" or parsed.hostname != "127.0.0.1" or not parsed.port
+    or not re.fullmatch(r"/bruno_fixture_[A-Za-z0-9_]+", parsed.path)
+    or parsed.query or parsed.fragment or "," in parsed.netloc):
+    raise SystemExit("Require literal loopback PostgreSQL URL with explicit port, bruno_fixture_<suffix> name and no overrides")
 binary = Path(os.environ["CORE_BINARY"]).resolve(strict=True)
 bru_cli = os.environ.get("BRU_CLI", "bru")
+wheel = Path(os.environ["CORE_WHEEL"]).resolve(strict=True)
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+if digest(binary) != "1e22e22af1af6a5fcbd91b9b0c2cec72db2beb8570801353444b49a4990606c9":
+    raise SystemExit("Unverified Core binary")
+if digest(wheel) != "1fd76e29a0939eba7ef600a7da6c5d57838634b799087f737863550e4b25302f" or version("aigov-py") != "0.4.0rc1":
+    raise SystemExit("Unverified matching SDK wheel/version")
+if subprocess.check_output([bru_cli, "--version"], text=True).strip() != "4.4.0":
+    raise SystemExit("Require Bruno CLI 4.4.0")
 port = int(os.environ.get("CORE_PORT", "19768"))
 config = IntegrationConfig(tenant="growth-fixture", policy_id="growth-read-fixture",
     tools=(Tool("synthetic_update","fixture:write","write"),), approvers={"reviewer":"fixture-reviewer"},
