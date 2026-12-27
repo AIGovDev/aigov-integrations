@@ -1,0 +1,511 @@
+{
+  "schema_version": "pending-v1",
+  "snapshot": "2026-12-27",
+  "repository": "https://github.com/AIGovDev/aigov-integrations",
+  "base_commit": "b79d7741f8cf737fb1d04be70caa6ebd7fe6c83d",
+  "entries": [
+    {
+      "number": 1,
+      "head_sha": "796877b116c8a7e49d710080f3d2c90497d94aa7",
+      "base_sha": "b79d7741f8cf737fb1d04be70caa6ebd7fe6c83d",
+      "url": "https://github.com/AIGovDev/aigov-integrations/pull/1",
+      "title": "Add verified agent runtime reference pack",
+      "files": [
+        {
+          "path": "AGENT_RUNTIME_REFERENCES.md",
+          "git_blob": "69655d4118d85efa41dab2a14e97cbc5d445ca70",
+          "sha256": "85ad9b2d9a60bc335cb992c1635ca2f03795c347c5b8d0c135040d930b0652db"
+        },
+        {
+          "path": "MANIFEST.sha256",
+          "git_blob": "2fe94de2b66620e4d59242c54b4d6416b85af726",
+          "sha256": "4734e7e63a3d4b49b75442c73db036a0229574d49b2b6a68d7c08d5d96aed772"
+        },
+        {
+          "path": "README.md",
+          "git_blob": "aeab4053bed4d1a99389fa954fc245f64f470930",
+          "sha256": "d6c5f8067cbf1ea3d7196baad03f44865af2dcaac2addec6b2ca26e6f0746fc9"
+        },
+        {
+          "path": "agent-ref-crew-nemo.tar.gz",
+          "git_blob": "929050b240d8b2a1ef4dbb9a23751be9d1e59967",
+          "sha256": "1881c943edb53149b07ce180eadb7d17027b8c22d41e47ac481b3068d9b2bd42"
+        },
+        {
+          "path": "agent-ref-lang-frameworks.tar.gz",
+          "git_blob": "ff00eea328f2df6a391a94a7911bbdece3c1a507",
+          "sha256": "06384c3ffba2baac73e30ec79a067a29e5eaea6266f1da15afc19c38dfe57040"
+        },
+        {
+          "path": "agent-ref-observers-sdk.tar.gz",
+          "git_blob": "7f3648ffd3ef088405955db78a35da6516817175",
+          "sha256": "47b392e733d8668b8c51805bdc5f986db58ef9ef00fec228c9b313525c312bbb"
+        },
+        {
+          "path": "agent-ref-promptfoo.tar.gz",
+          "git_blob": "4418f66e18c8661e7e1bb3894a222da3d549e88a",
+          "sha256": "943751730aed7086b2f46bc25a61bea5e5a6122bfcaf24db8d627d7a3c222e84"
+        },
+        {
+          "path": "agent-ref-pydantic-vercel.tar.gz",
+          "git_blob": "87c18653285ad35f32bc64354d7cf7c17c562dcd",
+          "sha256": "4918eb3c3f00cbd3df97ddba9bd786f7b0ae2db409044cb43dce96588a5646ae"
+        },
+        {
+          "path": "agent-ref-sdk-tools.tar.gz",
+          "git_blob": "32fad94b5b3c91ab13b92681121e7932939cbd6c",
+          "sha256": "cf23bfb524cdf07609e7766f6135a3d702258dca12dbeba2d66f4d5ade09625c"
+        }
+      ],
+      "scope": "Native local boundary pack; 11 frameworks + two SDK-only observability references; duplicate Pydantic helper not independent.",
+      "results": "46 boundary pytest cases, CrewAI and NeMo scripts with 7 evidence checks each, 4 observability cases; historical Core b4c6991690a652083f5746e98d71a42949ee5ac5.",
+      "review": "Original remote revision; corrections pending. Draft; resolve historical source wording, duplicated helper counting, parsed disposable-DB guards and provenance before ready.",
+      "status": "draft_unmerged",
+      "remote_ci": "not_run_at_snapshot",
+      "production_tested": false,
+      "independent_evaluation": false
+    },
+    {
+      "number": 2,
+      "head_sha": "56a44957e2f5e9d507db8fa2c9d3cb6cf716e5a3",
+      "base_sha": "b79d7741f8cf737fb1d04be70caa6ebd7fe6c83d",
+      "url": "https://github.com/AIGovDev/aigov-integrations/pull/2",
+      "title": "Add tested read-only Bruno collection for Core HTTP API",
+      "files": [
+        {
+          "path": "developer-tools/bruno/.gitignore",
+          "git_blob": "b5a00553859e32f4d416980969020d0807d22fc5",
+          "sha256": "906df10d68992ce09a144038ef9815c357c5e03e95e12760c2081a555bcb3146"
+        },
+        {
+          "path": "developer-tools/bruno/01-health.bru",
+          "git_blob": "ca6220fd285207f03eb85034e00c91b228d565ea",
+          "sha256": "bc8a3310fc1ecf94371dd732de3bce0c5faa74af03454a6c0712cfef91ac5569"
+        },
+        {
+          "path": "developer-tools/bruno/02-status.bru",
+          "git_blob": "62804c7c003a5474ff97028268a220e33d4b34b8",
+          "sha256": "964a4fc39c22382c18102bd0c56f937ae507581ca49940b90046572b199e7a7b"
+        },
+        {
+          "path": "developer-tools/bruno/03-chain.bru",
+          "git_blob": "ffa24111537937db12aad50be71751fa2a73a9c8",
+          "sha256": "a0dfada83f00968cd2bf88a24d2e230d9abc7cfc93879a9c5051eeebd6d86488"
+        },
+        {
+          "path": "developer-tools/bruno/04-summary.bru",
+          "git_blob": "94cce0f890385e49fbd2155a9f6323691d8a5318",
+          "sha256": "1d65a3ae99c27b31516b06834bd805dc854baf38eb121f8730d9f737f9b46d59"
+        },
+        {
+          "path": "developer-tools/bruno/05-export.bru",
+          "git_blob": "a060b8003375c228903bde03e43d43c30e11b272",
+          "sha256": "fd7305ade9503996a114d24c075f8fd7f1cccdda8d11c3d2d056f9ae7ce0480b"
+        },
+        {
+          "path": "developer-tools/bruno/06-unauthorized.bru",
+          "git_blob": "f2853df52cdf86328d4d019d20dc24570b29922a",
+          "sha256": "844035b84012c5d073bd339d2f246edfd7d9bbfc2eeb077e81a3758193eda2f9"
+        },
+        {
+          "path": "developer-tools/bruno/README.md",
+          "git_blob": "f4dccd20ccac8c708b8fe1dfd6ef4053d2e57194",
+          "sha256": "716b179577f68f9fb61c35aaedfdc133bedd8c7d82425e7cedf329669130bf85"
+        },
+        {
+          "path": "developer-tools/bruno/SHA256SUMS",
+          "git_blob": "bb409e04f6c8184a987ea35207973dc559ed900d",
+          "sha256": "46696c7d8fbc8e24ef61241c8f3b4a294d635c89dc4c5988f69b0a693ac81c33"
+        },
+        {
+          "path": "developer-tools/bruno/bruno.json",
+          "git_blob": "f7ae97decbdef263ef3924291fd93beda04db11a",
+          "sha256": "2ca325f9b97e74babde28823bb37175dbde151e24f5fea0693f35e66ee2cb50e"
+        },
+        {
+          "path": "developer-tools/bruno/environments/Local.bru",
+          "git_blob": "7ed9511f373193ffdd9a124af39cdadc659fd6ec",
+          "sha256": "328a2d3cfa7ff2cbbabf9ca11e262644def3a1113df0d5ea90928eda99696f8e"
+        },
+        {
+          "path": "developer-tools/bruno/reproduce.py",
+          "git_blob": "7506a3b3f24b254c6d2dce5f0a0e72cc02201cd0",
+          "sha256": "ea7949d2bd3a1b9268c2079908d21fb622e5b2973d5633803eb46de4db3b449b"
+        },
+        {
+          "path": "developer-tools/bruno/validation.log",
+          "git_blob": "d676e3548d0e91c2690cd9b36e4a86e65e0004aa",
+          "sha256": "5f9bea9416026c62230d97863e1eac1425153cb63248c55d35a4afafc6717c90"
+        }
+      ],
+      "scope": "Bruno CLI local Core read-only HTTP collection, 6 GET requests; no execution/observed effect.",
+      "results": "6/6 real HTTP and 6/6 Bruno CLI 4.4.0 tests.",
+      "review": "Original remote revision; corrections pending. Add exact Core source pin and enforce loopback/credential protections and binary hash before executable CI.",
+      "status": "open_unmerged",
+      "remote_ci": "not_run_at_snapshot",
+      "production_tested": false,
+      "independent_evaluation": false
+    },
+    {
+      "number": 3,
+      "head_sha": "30a1ba3c9e59241bcd1850591ee9c112928f8679",
+      "base_sha": "b79d7741f8cf737fb1d04be70caa6ebd7fe6c83d",
+      "url": "https://github.com/AIGovDev/aigov-integrations/pull/3",
+      "title": "docs: add native-tested loopback Postman collection",
+      "files": [
+        {
+          "path": "examples/postman/.gitignore",
+          "git_blob": "303d3ff5f4bd2a0f210b42e3c1401cc6bb2b35ee",
+          "sha256": "8c092e35fdc8440609109d05ba5f1be8b259d942f9bde6f3fe21395a54c24eba"
+        },
+        {
+          "path": "examples/postman/AIGov-Core.postman_collection.json",
+          "git_blob": "2829926995826ed679d820d89ebd135a29c7d40d",
+          "sha256": "7622d6ccdc4abe8201135336c3395722ef7fc50fee5d9c4923a396f3be629d5a"
+        },
+        {
+          "path": "examples/postman/MANIFEST.sha256",
+          "git_blob": "fa229496399111d32943583cb00d5233263f9679",
+          "sha256": "af648e3b235c4fa1f4e84a88c4ea822d8c6dfc803715c50ea0beac7df2bb31b2"
+        },
+        {
+          "path": "examples/postman/README.md",
+          "git_blob": "c6a55cc099a8ecaa0a3fb51c148120a84a0196b2",
+          "sha256": "fd2b22815d9d6f71f954f51b3bfebd20223f0444ed280dfda5e4d6e2006d837d"
+        },
+        {
+          "path": "examples/postman/TEST_RESULTS.json",
+          "git_blob": "956de3d8d9040022d8b8de7b9457f0d8e64f9d96",
+          "sha256": "cd26e7a81d10efc34f00eeac5c86ab5cd1bd6a568edaf379516c21b3e0ec5bbe"
+        },
+        {
+          "path": "examples/postman/local.postman_environment.json",
+          "git_blob": "0eae9a5a968a6690df806b0eca983e2389b34f09",
+          "sha256": "fa12334c764efd62ec286983799016377e2a7afbe7507f7e4357ab3222c97a78"
+        },
+        {
+          "path": "examples/postman/run-local-tests.py",
+          "git_blob": "14121e4504bd8d97e7fd3241ad1372ae171af633",
+          "sha256": "1e4f9dc7f1a00d13bb7deea15560ba4422c9e9121ae9f749c4d38668d67f0f48"
+        }
+      ],
+      "scope": "Newman 6.2.3 local read-only HTTP; no production API listing.",
+      "results": "7 requests / 11 assertions; recorded native binary hash.",
+      "review": "Original remote revision; corrections pending. Block merge: source pin 91fe058... conflicts with actual official artifact b5c898ec5218e21e39a0e42031c149a6f3a33e9d; correct README, JSON and generator. Add omitted .gitignore to manifest.",
+      "status": "open_unmerged",
+      "remote_ci": "not_run_at_snapshot",
+      "production_tested": false,
+      "independent_evaluation": false
+    },
+    {
+      "number": 4,
+      "head_sha": "0c838d74835ecbf64c6080dd11537820313d9da5",
+      "base_sha": "b79d7741f8cf737fb1d04be70caa6ebd7fe6c83d",
+      "url": "https://github.com/AIGovDev/aigov-integrations/pull/4",
+      "title": "Add native Prefect Core authorization reference",
+      "files": [
+        {
+          "path": "example-prefect-core-gate.tar.gz",
+          "git_blob": "28226b64b76ffc973806a0d84d295a664af5146f",
+          "sha256": "c8f670b02ac2fd6c8353f6f4a7e70bb9ce668ed4ae1778478c6cebaa06e64a93"
+        }
+      ],
+      "scope": "Prefect 3.9.9 local API/task.submit against historical native Core.",
+      "results": "10/10 cases, 11 calls, 55 evidence checks; one legitimate synthetic effect.",
+      "review": "Updated revision pinned; guard hardening submitted. Recorded local validation is historical; fresh native rerun is not claimed.",
+      "status": "open_unmerged",
+      "remote_ci": "not_run_at_snapshot",
+      "production_tested": false,
+      "independent_evaluation": false
+    },
+    {
+      "number": 5,
+      "head_sha": "b58aa8422fe29b8dd882ab1c7771566a8889b487",
+      "base_sha": "b79d7741f8cf737fb1d04be70caa6ebd7fe6c83d",
+      "url": "https://github.com/AIGovDev/aigov-integrations/pull/5",
+      "title": "Add native Hatchet Core authorization reference",
+      "files": [
+        {
+          "path": "example-hatchet-core-gate.tar.gz",
+          "git_blob": "0034cc25fb5f5e98d40440c38c09ee03adb9f7ba",
+          "sha256": "fa2cab0a97c10600a1c94fe32846102c675636f855c836b8bd073988d105e620"
+        }
+      ],
+      "scope": "Hatchet SDK 2.3.0 with embedded engine v0.123.4, separate worker and PG.",
+      "results": "10/10 cases, 11 calls, 55 evidence checks; one legitimate synthetic effect.",
+      "review": "Original remote revision; corrections pending. As #4: parsed disposable DB and runtime artifact/helper hash guards before rerun.",
+      "status": "open_unmerged",
+      "remote_ci": "not_run_at_snapshot",
+      "production_tested": false,
+      "independent_evaluation": false
+    },
+    {
+      "number": 6,
+      "head_sha": "cbc75d24cd4f27f69843174f67de2aedd933b82b",
+      "base_sha": "b79d7741f8cf737fb1d04be70caa6ebd7fe6c83d",
+      "url": "https://github.com/AIGovDev/aigov-integrations/pull/6",
+      "title": "docs: add native-tested LiteLLM Router execution reference",
+      "files": [
+        {
+          "path": "examples/litellm-router/.gitignore",
+          "git_blob": "6ad5c8200d376538f63d93f6de3042ded8ce15fa",
+          "sha256": "d4233e8fa3f84762caf4169486e44dd312f37d920720f25230dcc243c12989c3"
+        },
+        {
+          "path": "examples/litellm-router/MANIFEST.sha256",
+          "git_blob": "c41fde5824b545e4e8a1d6b1383402ace11fd7d7",
+          "sha256": "395d3f2dbd96fee941a682ee9048c2d15d52a6e181dfcebb063eb487b5be75f4"
+        },
+        {
+          "path": "examples/litellm-router/README.md",
+          "git_blob": "f0e24b80f3b1c12263e99683c33aa31dbee7979a",
+          "sha256": "39df7a6aa9e8349adac66ef75089cd37ee369e049b97fda9fdbf5e333d2db136"
+        },
+        {
+          "path": "examples/litellm-router/VALIDATION.txt",
+          "git_blob": "00d66dc276732216518aa9bb1f24ec3cdd6fed0c",
+          "sha256": "04ff879eda0ad80a4a727f2e83703a514c5dd771358e1e228b588b77d949142d"
+        },
+        {
+          "path": "examples/litellm-router/parser_controls.json",
+          "git_blob": "bcb78becfe279e44f53fbef8b069c1361faed4d7",
+          "sha256": "f4353db1f120f04fecee6756eb3b4ca17ac8a3c9051a590db07c404d535b5896"
+        },
+        {
+          "path": "examples/litellm-router/requirements.lock",
+          "git_blob": "bc7f2449a1222438345aad79faa19ea0d338f627",
+          "sha256": "d2960410ed672da18baadcc8ec40f944bd29f8c9c00a776ab09a263d8ca59538"
+        },
+        {
+          "path": "examples/litellm-router/results.json",
+          "git_blob": "0d6f39f5d3173980f5025ab7e0bf0d491ed29255",
+          "sha256": "b6a08f73ab35785b804c1e196dfb918c99bcb89be665ee0960a2fcd9e06847bf"
+        },
+        {
+          "path": "examples/litellm-router/run_local_router.py",
+          "git_blob": "8a06cb4bc72f30f69e1e0c1b774dc0d06a1c3c3c",
+          "sha256": "4c424a24c0595acb8be71c8398d5039b9b2fd823ff31202b8fdf09b7c3e99766"
+        },
+        {
+          "path": "examples/litellm-router/test_parser.py",
+          "git_blob": "f84eae1b5991cae0d2352f2703bc607744e363a1",
+          "sha256": "ba6fddfa31348bb7a28cb61d64efe9daca5dd9c95348b70149b5bce849110ff7"
+        }
+      ],
+      "scope": "LiteLLM 1.115.1 actual Router, loopback scripted response; no real inference.",
+      "results": "7/7 cases; 8 router dispatches, 34 evidence checks, 6/6 parser controls.",
+      "review": "Original remote revision; corrections pending. Strengthen DB URL validation; parser test must not overwrite recorded results.",
+      "status": "open_unmerged",
+      "remote_ci": "not_run_at_snapshot",
+      "production_tested": false,
+      "independent_evaluation": false
+    },
+    {
+      "number": 7,
+      "head_sha": "e91994449b1f5ce183e053217c50277af162e30b",
+      "base_sha": "b79d7741f8cf737fb1d04be70caa6ebd7fe6c83d",
+      "url": "https://github.com/AIGovDev/aigov-integrations/pull/7",
+      "title": "Add reproducible partial-workflow recovery benchmark",
+      "files": [
+        {
+          "path": "benchmarks/partial-workflow-recovery/README.md",
+          "git_blob": "037daf846dffee2000693bba9936cc49a6fb96e0",
+          "sha256": "f3413fd26c84fe298d973a8920f29130615e4285939bc34bca10ee3fdecef9fb"
+        },
+        {
+          "path": "benchmarks/partial-workflow-recovery/SHA256SUMS.txt",
+          "git_blob": "4e7bf01398ef0fb8ec1b27dded1bbd87e9d73dc4",
+          "sha256": "ffb8f64a7c7624e55b6c11b3a5548f14ce77a1918a810c80cdd7faf8d3ca640a"
+        },
+        {
+          "path": "benchmarks/partial-workflow-recovery/benchmark.py",
+          "git_blob": "32392c9725daafcfb7c4e11e5de0c69a3744e383",
+          "sha256": "220dbdd85ff679dccf16c88d4a7d80c12b3c182970cdd2c053d8ea69199b4a00"
+        },
+        {
+          "path": "benchmarks/partial-workflow-recovery/results.jsonl",
+          "git_blob": "1afb3f88d8d62f18003567ad95c81b66d941db14",
+          "sha256": "916fa94244726ed50ef91a122d0930dee94ef15b18abab7297b8cb86a103fb23"
+        },
+        {
+          "path": "benchmarks/partial-workflow-recovery/summary.json",
+          "git_blob": "bfb30ac2503a667607218d4d8dd2bbbd38b764a5",
+          "sha256": "12c260afeceb056380df8bfc6fbdf1717379cc16f42862a49ad326c3e328130a"
+        },
+        {
+          "path": "benchmarks/partial-workflow-recovery/test_results.py",
+          "git_blob": "903da00fc76be8374f779f7d7f0cbcc47426ba8d",
+          "sha256": "81e0e0410d1c83d71d952de3165ca6ef88a15ca0db44f40b5d22490a5fab2f97"
+        },
+        {
+          "path": "benchmarks/partial-workflow-recovery/verification.log",
+          "git_blob": "ce3c6e9dece7362e877209c0cc5db269f80bd85e",
+          "sha256": "ebc8dd1db3314df28358da83bb62ae0bb961b8f880bc73efc943e257e53bb3f6"
+        },
+        {
+          "path": "benchmarks/partial-workflow-recovery/verify_results.py",
+          "git_blob": "bad24ddcc9850286ee37c559b75511e8b94a2896",
+          "sha256": "d8ca55b7cb3578ee039ab80c88c835a6174c462e25c0a1ce226bbf819bc3db6f"
+        }
+      ],
+      "scope": "Scripted native Core partial-workflow recovery benchmark; not LLM experiment.",
+      "results": "36 episodes, 282 evidence checks, 46 receipts; state-guided 10/12 vs stop 0/12 and blind retry 0/12; offline tests 10/10.",
+      "review": "Original remote revision; corrections pending. First merge candidate after parsed DB query-override guards and rejecting Python -O; verify results separately from native rerun.",
+      "status": "open_unmerged",
+      "remote_ci": "not_run_at_snapshot",
+      "production_tested": false,
+      "independent_evaluation": false
+    },
+    {
+      "number": 8,
+      "head_sha": "ee0ad45f3e677df5f7427f434b90e5d49ede1d76",
+      "base_sha": "b79d7741f8cf737fb1d04be70caa6ebd7fe6c83d",
+      "url": "https://github.com/AIGovDev/aigov-integrations/pull/8",
+      "title": "Add tested OpenHands reviewed file-change reference",
+      "files": [
+        {
+          "path": "OPENHANDS-REFERENCE.md",
+          "git_blob": "28b58730af64e4dbeb94cdb56912f2daffec7f54",
+          "sha256": "af82c763ffbcd68006b51f2d99b4bbf38b532a5db6c699f072da247a5cf9c9b4"
+        },
+        {
+          "path": "example-openhands-reviewed-file.tar.gz",
+          "git_blob": "9caf1e6984e20bb361937922b37730623e64e8df",
+          "sha256": "2622fb3516f241d6d7ba648be5e2c12c85b8ada7bb185bacfc0d34c13a73e385"
+        }
+      ],
+      "scope": "OpenHands SDK 1.73.1 ToolDefinition; not full conversation/model loop.",
+      "results": "11 cases, 12 SDK calls, 11 Core dispatches, 56 checks; 3 receipts, 2 observed writes across separate fixture cases.",
+      "review": "Original remote revision; corrections pending. Guard arbitrary DB/binary hash; assert exact failure reason, wrong-bearer non-dispatch and stale receipt count. ALLOW can be stale and not execute.",
+      "status": "open_unmerged",
+      "remote_ci": "not_run_at_snapshot",
+      "production_tested": false,
+      "independent_evaluation": false
+    },
+    {
+      "number": 9,
+      "head_sha": "20286c22cbacc14e5fa683381cf67fa7288f5771",
+      "base_sha": "b79d7741f8cf737fb1d04be70caa6ebd7fe6c83d",
+      "url": "https://github.com/AIGovDev/aigov-integrations/pull/9",
+      "title": "Add native-tested Haystack tool authorization reference",
+      "files": [
+        {
+          "path": "HAYSTACK-REFERENCE.md",
+          "git_blob": "71d23ba22cbe475bfe51a4144f1868bda624cb94",
+          "sha256": "bc00c7b4355aeb785e2bbb7ccb2491a1081d2fbd7fbace885af305f6ebd4aa9e"
+        },
+        {
+          "path": "example-haystack-core.tar.gz",
+          "git_blob": "648dc172782475848c0d3e2562f0cc31e2747b96",
+          "sha256": "5430ae89be704eed7de7cc9a7308c7f65a523ff71b6b960ec04b3841811734e1"
+        }
+      ],
+      "scope": "Haystack 3.6.0 Agent.run with scripted generator; synthetic queue changes.",
+      "results": "9 cases, 10 SDK calls, 9 Core dispatches, 45 checks; 3 receipts, 2 observed effects across separate fixtures.",
+      "review": "Original remote revision; corrections pending. Core binary/hash and DB guards; exact DENY/INDETERMINATE and non-dispatch assertions before native CI.",
+      "status": "open_unmerged",
+      "remote_ci": "not_run_at_snapshot",
+      "production_tested": false,
+      "independent_evaluation": false
+    },
+    {
+      "number": 10,
+      "head_sha": "58c8d935ad7d47eee9b69adbc73e7828c942607d",
+      "base_sha": "b79d7741f8cf737fb1d04be70caa6ebd7fe6c83d",
+      "url": "https://github.com/AIGovDev/aigov-integrations/pull/10",
+      "title": "Add tested native BFCL dispatcher reference",
+      "files": [
+        {
+          "path": "example-bfcl-native-dispatcher.tar.gz",
+          "git_blob": "0d69171ac46641543be38b20252b4830f838ff38",
+          "sha256": "c4f6e67bdae989e1676ae46a0a4876f7a246e647eae0ace2d0e39eeca379d4d9"
+        }
+      ],
+      "scope": "Native BFCL dispatcher and synthetic TicketAPI; not official BFCL suite or score.",
+      "results": "7 cases, 8 dispatches, 34 evidence checks; 2 allowed/effects/receipts.",
+      "review": "Original remote revision; corrections pending. Block merge: missing embedded AGPL license, README points outside archive; add index; DB substring guard must parse URL. Binary/upstream pins and -O check already present.",
+      "status": "open_unmerged",
+      "remote_ci": "not_run_at_snapshot",
+      "production_tested": false,
+      "independent_evaluation": false
+    },
+    {
+      "number": 11,
+      "head_sha": "57bd4bcb84fb7d40a76174cc89cd7703377a991d",
+      "base_sha": "b79d7741f8cf737fb1d04be70caa6ebd7fe6c83d",
+      "url": "https://github.com/AIGovDev/aigov-integrations/pull/11",
+      "title": "Add tested A2A proposal boundary reference",
+      "files": [
+        {
+          "path": "A2A-REFERENCE.md",
+          "git_blob": "b7f231d0d0413f3f641feb36f6ee25c8edc872d0",
+          "sha256": "3644680ec2e1f6a8b95f0b097624ce960ba3276995b9e58c3495a5ddf2bc35f4"
+        },
+        {
+          "path": "example-a2a-proposal-boundary.tar.gz",
+          "git_blob": "995df9f7df0e7bd7bcb8c315fa36317867f43b32",
+          "sha256": "02e381fb2e8f82c6115dd687344bf995b12f6759842f49394d1aba907a3b99b7"
+        }
+      ],
+      "scope": "A2A SDK 0.3.26 JSON RPC/Agent Card local ASGI; fixed principal.",
+      "results": "8 cases, 9 dispatches, 41 evidence checks; wrong bearer check not evaluated at Core gate.",
+      "review": "Original remote revision; corrections pending. Validate scheme/port/query/fragment and SHA; stale/replay authorization vs executor refusal separate, no broad delegation.",
+      "status": "open_unmerged",
+      "remote_ci": "not_run_at_snapshot",
+      "production_tested": false,
+      "independent_evaluation": false
+    },
+    {
+      "number": 12,
+      "head_sha": "8a0ce0757277d144e93fc22cc31ec864faf39d7e",
+      "base_sha": "b79d7741f8cf737fb1d04be70caa6ebd7fe6c83d",
+      "url": "https://github.com/AIGovDev/aigov-integrations/pull/12",
+      "title": "Add tested Strands reviewed-ticket reference",
+      "files": [
+        {
+          "path": "STRANDS-REFERENCE.md",
+          "git_blob": "4e63c024620ff5d7eb00373e0470da51afac8e0b",
+          "sha256": "9d23723715b46da6090e7f611b0802904c8144346f46e82ae0bd94612ac49b87"
+        },
+        {
+          "path": "example-strands-reviewed-ticket.tar.gz",
+          "git_blob": "17d66061ffce65cd6ac284b111a5fc0799d0f77a",
+          "sha256": "83e735cbb06cb17d89554a77344a85f487251c977c42381cf3958e0f638c309b"
+        }
+      ],
+      "scope": "Strands SDK 1.63.0 registered Agent.tool scoped direct calls, no full model loop.",
+      "results": "7 cases, 8 tool calls, 34 checks; 1 legitimate transition, 2 receipts including no-op.",
+      "review": "Original remote revision; corrections pending. Explicit loopback port/binary hash guard; replay cached historical ALLOW without execution.",
+      "status": "open_unmerged",
+      "remote_ci": "not_run_at_snapshot",
+      "production_tested": false,
+      "independent_evaluation": false
+    },
+    {
+      "number": 13,
+      "head_sha": "83ad98e7be4babef0c5eb8eb5394ff0131a5a832",
+      "base_sha": "b79d7741f8cf737fb1d04be70caa6ebd7fe6c83d",
+      "url": "https://github.com/AIGovDev/aigov-integrations/pull/13",
+      "title": "Add native-tested Mastra workflow reference",
+      "files": [
+        {
+          "path": "MASTRA-REFERENCE.md",
+          "git_blob": "8972df4c999ff8ff1c5fb3ca12a4b2b737c65614",
+          "sha256": "2072180c64e05c223a4ea0590e34d9b15e7e592b325e5198b30dfcd4710d8851"
+        },
+        {
+          "path": "example-mastra-core-gate.tar.gz",
+          "git_blob": "d11e81a075a54505551990a113f1526f613cb361",
+          "sha256": "4543d326f28fc185df9d337cfa5bbca1d881c2c21bd2709495ace7bcf199e6ed"
+        }
+      ],
+      "scope": "Mastra workflow @mastra/core 1.91.0, local synthetic invoice queue.",
+      "results": "9 cases, 10 workflow invocations, 9 dispatches, 45 checks; 3 receipts, 2 effects across separate fixtures.",
+      "review": "Original remote revision; corrections pending. No fresh offline npm ci proven; index needs outer hash. DB/runtime hash and exact failure-boundary checks before native CI.",
+      "status": "open_unmerged",
+      "remote_ci": "not_run_at_snapshot",
+      "production_tested": false,
+      "independent_evaluation": false
+    }
+  ]
+}
