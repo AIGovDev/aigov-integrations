@@ -72,3 +72,8 @@ sha256sum -c MANIFEST.sha256
 ```
 
 The catalog validator and renderer are offline, standard-library-only tools. The JSON Schema is for downstream consumers. The tests validate catalog metadata, not the underlying ML integrations; each reference repository carries its own reproduction procedure.
+
+## Additional integration references
+
+The [additional integration catalog](PENDING-INTEGRATIONS.md) records immutable source and merge snapshots for additional references, separate from the original compatibility inventory above. Merged references are part of this hub, not endorsements by upstream projects. Open and draft proposals (if present) remain separate. Check the linked PR for subsequent updates. The [machine-readable catalog](pending-integrations.json) includes exact source commit, merge commit and file hashes. The static workflow checks catalog and archive integrity; it does not rerun native integrations.
+
