@@ -24,5 +24,6 @@ for name,calls in cases.items():
     except ValueError:out[name]="blocked before any Core dispatch"
     else:raise AssertionError(name)
 assert len(out)==6
-(Path(__file__).parent/"parser_controls.json").write_text(json.dumps(out,indent=2)+"\n")
+expected=json.loads((Path(__file__).parent/"parser_controls.json").read_text())
+if out != expected: raise AssertionError("parser controls differ from recorded results")
 print("6/6 invalid native LiteLLM response parser guards blocked before Core dispatch.")

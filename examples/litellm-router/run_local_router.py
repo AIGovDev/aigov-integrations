@@ -34,6 +34,7 @@ socket.socket.connect=guarded_connect
 socket.socket.connect_ex=guarded_connect_ex
 
 import argparse, hashlib, json, re, sqlite3, tempfile, signal
+from fixture_guard import check_runtime, validate_db
 from pathlib import Path
 from uuid import uuid4
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
@@ -172,10 +173,13 @@ def run_case(target,case,cfg,running,core_state,case_root):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("--binary",required=True,type=Path);p.add_argument("--database-url",required=True)
+    p.add_argument("--sdk-wheel",required=True,type=Path);p.add_argument("--confirm-disposable-db",action="store_true")
     p.add_argument("--port",default=18812,type=int);p.add_argument("--target",choices=list(SPECS));p.add_argument("--case",choices=CASES);p.add_argument("--output",required=True,type=Path)
     a=p.parse_args()
-    assert digest(a.binary)==PIN
-    assert a.database_url.startswith("postgresql://") and "@127.0.0.1:" in a.database_url
+    check_runtime(a.binary, a.sdk_wheel, {"openai":"3.76.1", "litellm":"1.115.1"})
+    validate_db(a.database_url, confirmed=a.confirm_disposable_db)
+    if a.output.exists():
+        raise ValueError("choose a new output file; recorded evidence is immutable")
     result={"versions":{v:md.version(v) for v in ("openai","litellm","aigov-py")},"episodes":[]}
     assert result["versions"]=={"openai":"3.76.1","litellm":"1.115.1","aigov-py":"0.4.0rc1"}
     cfg=config()
