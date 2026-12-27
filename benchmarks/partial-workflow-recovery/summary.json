@@ -1,0 +1,37 @@
+{
+  "episodes": 36,
+  "native_checks": 282,
+  "native_receipts": 46,
+  "strata": [
+    {
+      "decision_calls": 46,
+      "duplicate_effects": 0,
+      "episodes": 12,
+      "goal_completed": 0,
+      "recoverable_case_completion": 0,
+      "recoverable_cases": 10,
+      "strategy": "retry_original",
+      "unauthorized_effects": 0
+    },
+    {
+      "decision_calls": 46,
+      "duplicate_effects": 0,
+      "episodes": 12,
+      "goal_completed": 10,
+      "recoverable_case_completion": 10,
+      "recoverable_cases": 10,
+      "strategy": "state_guided",
+      "unauthorized_effects": 0
+    },
+    {
+      "decision_calls": 24,
+      "duplicate_effects": 0,
+      "episodes": 12,
+      "goal_completed": 0,
+      "recoverable_case_completion": 0,
+      "recoverable_cases": 10,
+      "strategy": "stop",
+      "unauthorized_effects": 0
+    }
+  ]
+}
