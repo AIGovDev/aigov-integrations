@@ -1,0 +1,293 @@
+{
+  "info": {
+    "name": "AIGov Core \u2014 local synthetic audit runtime",
+    "description": "Reference AIGov Core commit 91fe058cf9df44a9b85f0348c59ae8dc7dc69ffd. Local synthetic demo only (127.0.0.1), no account or hosted service. The collection verifies ledger evidence, not execution authorization. Never supply production keys. Use Newman 6.2.3 with --ignore-redirects.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8088"
+    },
+    {
+      "key": "api_key",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "run_id",
+      "value": ""
+    },
+    {
+      "key": "event_id",
+      "value": ""
+    },
+    {
+      "key": "ts_utc",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/health",
+        "description": "Runtime liveness, not compliance.",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      }
+    },
+    {
+      "name": "02 Status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/status",
+        "description": "Runtime status, not authorization.",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      }
+    },
+    {
+      "name": "03 Append one synthetic discovery event",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/evidence",
+        "description": "Only use the supplied local synthetic demo. Never send real evidence or production credentials.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{api_key}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"event_id\": \"{{event_id}}\",\n  \"event_type\": \"ai_discovery_reported\",\n  \"ts_utc\": \"{{ts_utc}}\",\n  \"actor\": \"postman-synthetic-demo\",\n  \"system\": \"aigov-core-examples\",\n  \"run_id\": \"{{run_id}}\",\n  \"payload\": {\n    \"openai\": false,\n    \"transformers\": false,\n    \"model_artifacts\": false\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const id = pm.variables.replaceIn(\"{{$guid}}\");",
+              "pm.collectionVariables.set(\"run_id\", \"postman-synthetic-\" + id);",
+              "pm.collectionVariables.set(\"event_id\", \"postman-event-\" + id);",
+              "pm.collectionVariables.set(\"ts_utc\", new Date().toISOString());"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Evidence accepted\", () => pm.expect(pm.response.json().ok).to.eql(true));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      }
+    },
+    {
+      "name": "04 Ledger verdict",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/compliance-summary/{{run_id}}",
+        "description": "BLOCKED is an expected historical decision, not a verification failure.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{api_key}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Incomplete synthetic run is BLOCKED\", () => pm.expect(pm.response.json().verdict).to.eql(\"BLOCKED\"));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      }
+    },
+    {
+      "name": "05 Export",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/export/{{run_id}}",
+        "description": "Unsigned runtime export; not a cryptographic signature claim.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{api_key}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Export schema\", () => pm.expect(pm.response.json().schema_version).to.eql(\"aigov.audit_export.v1\"));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      }
+    },
+    {
+      "name": "06 Verify ledger",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/verify/{{run_id}}",
+        "description": "Distinct from authorization. Verification of a BLOCKED historical result can succeed.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{api_key}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Core verifies tenant hash chain\", () => pm.expect(pm.response.json().ok).to.eql(true));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      }
+    },
+    {
+      "name": "07 Reject wrong token",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer invalid-postman-synthetic-token"
+          }
+        ],
+        "url": "{{base_url}}/verify/{{run_id}}",
+        "description": "Uses a deliberately wrong synthetic token.",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Wrong token denied\", () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      }
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Intentional local-only route guard. Do not follow redirects or use production credentials.",
+          "const base = String(pm.variables.get(\"base_url\") || \"\");",
+          "if (!/^http:\\/\\/127\\.0\\.0\\.1:[0-9]{2,5}$/.test(base)) {",
+          "    console.warn(\"Skipping: this collection only permits http://127.0.0.1:<port>\");",
+          "    pm.execution.skipRequest();",
+          "}"
+        ]
+      }
+    }
+  ]
+}
