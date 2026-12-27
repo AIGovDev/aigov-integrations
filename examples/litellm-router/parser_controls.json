@@ -1,0 +1,8 @@
+{
+  "duplicate_argument_key": "blocked before any Core dispatch",
+  "unknown_tool": "blocked before any Core dispatch",
+  "extra_argument": "blocked before any Core dispatch",
+  "wrong_type": "blocked before any Core dispatch",
+  "multiple_tool_calls": "blocked before any Core dispatch",
+  "non_json": "blocked before any Core dispatch"
+}
