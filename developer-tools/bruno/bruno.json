@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "AIGov Core (local, read only)",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

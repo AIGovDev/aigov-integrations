@@ -1,0 +1,37 @@
+Synthetic approval request recorded by actual Core; no tool approved or executed
+01-health (200 OK) - 10 ms
+Tests
+   ✓ Core contract
+02-status (200 OK) - 3 ms
+Tests
+   ✓ Core contract
+03-chain (200 OK) - 2 ms
+Tests
+   ✓ Core contract
+04-summary (200 OK) - 2 ms
+Tests
+   ✓ Core contract
+05-export (200 OK) - 3 ms
+Tests
+   ✓ Core contract
+06-unauthorized (401 Unauthorized) - 6 ms
+Tests
+   ✓ Core contract
+
+📊 Execution Summary
+┌───────────────┬──────────────┐
+│ Metric        │    Result    │
+├───────────────┼──────────────┤
+│ Status        │    ✓ PASS    │
+├───────────────┼──────────────┤
+│ Requests      │ 6 (6 Passed) │
+├───────────────┼──────────────┤
+│ Tests         │     6/6      │
+├───────────────┼──────────────┤
+│ Assertions    │     0/0      │
+├───────────────┼──────────────┤
+│ Duration (ms) │     1360     │
+└───────────────┴──────────────┘
+
+
+27 December 2026 guard checks: disallowed base URL path, native Bruno CLI exit 1, local canary received 0 HTTP calls. Database URL with host query override rejected before startup.

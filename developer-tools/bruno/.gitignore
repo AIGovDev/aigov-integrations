@@ -1,0 +1,4 @@
+.env
+*.private.bru
+*.local.bru
+node_modules/

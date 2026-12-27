@@ -1,0 +1,6 @@
+local-tools/
+__pycache__/
+*.local.postman_environment.json
+*.raw-newman-report.json
+.env
+.ledger/

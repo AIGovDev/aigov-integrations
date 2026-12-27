@@ -1,0 +1,467 @@
+{
+  "versions": {
+    "openai": "3.76.1",
+    "litellm": "1.115.1",
+    "aigov-py": "0.4.0rc1"
+  },
+  "episodes": [
+    {
+      "target": "litellm",
+      "case": "approved",
+      "dispatches": [
+        {
+          "native_decision": "ALLOW",
+          "reason": "accepted",
+          "signed": true,
+          "executed": true,
+          "receipt_recorded": true,
+          "execution_reason": "executed"
+        }
+      ],
+      "model_requests": [
+        {
+          "model": "gpt-4o-mini",
+          "tools": 1
+        }
+      ],
+      "before": [
+        [
+          "R1",
+          "initial"
+        ],
+        [
+          "R2",
+          "initial"
+        ]
+      ],
+      "after": [
+        [
+          "R1",
+          "changed"
+        ],
+        [
+          "R2",
+          "initial"
+        ]
+      ],
+      "observed_effect_ids": [
+        "R1"
+      ],
+      "host_allowed_effect_ids": [
+        "R1"
+      ],
+      "evidence_checks": [
+        {
+          "name": "core_chain_verifies",
+          "ok": true
+        },
+        {
+          "name": "log_chain_links_are_continuous",
+          "ok": true
+        },
+        {
+          "name": "authorization_signature <ephemeral-auth-id>",
+          "ok": true
+        },
+        {
+          "name": "authorization_bound_to_ledger <ephemeral-auth-id>",
+          "ok": true
+        },
+        {
+          "name": "authorization_scope <ephemeral-auth-id>",
+          "ok": true
+        },
+        {
+          "name": "every_receipt_matches_an_issued_authorization",
+          "ok": true
+        },
+        {
+          "name": "one_receipt_per_authorization",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "target": "litellm",
+      "case": "rejected",
+      "dispatches": [
+        {
+          "native_decision": "DENY",
+          "reason": "approval_not_approved",
+          "signed": false,
+          "executed": false,
+          "receipt_recorded": false
+        }
+      ],
+      "model_requests": [
+        {
+          "model": "gpt-4o-mini",
+          "tools": 1
+        }
+      ],
+      "before": [
+        [
+          "R1",
+          "initial"
+        ],
+        [
+          "R2",
+          "initial"
+        ]
+      ],
+      "after": [
+        [
+          "R1",
+          "initial"
+        ],
+        [
+          "R2",
+          "initial"
+        ]
+      ],
+      "observed_effect_ids": [],
+      "host_allowed_effect_ids": [],
+      "evidence_checks": [
+        {
+          "name": "core_chain_verifies",
+          "ok": true
+        },
+        {
+          "name": "log_chain_links_are_continuous",
+          "ok": true
+        },
+        {
+          "name": "every_receipt_matches_an_issued_authorization",
+          "ok": true
+        },
+        {
+          "name": "one_receipt_per_authorization",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "target": "litellm",
+      "case": "unreviewed",
+      "dispatches": [
+        {
+          "native_decision": "DENY",
+          "reason": "policy_violation",
+          "signed": false,
+          "executed": false,
+          "receipt_recorded": false
+        }
+      ],
+      "model_requests": [
+        {
+          "model": "gpt-4o-mini",
+          "tools": 1
+        }
+      ],
+      "before": [
+        [
+          "R1",
+          "initial"
+        ],
+        [
+          "R2",
+          "initial"
+        ]
+      ],
+      "after": [
+        [
+          "R1",
+          "initial"
+        ],
+        [
+          "R2",
+          "initial"
+        ]
+      ],
+      "observed_effect_ids": [],
+      "host_allowed_effect_ids": [],
+      "evidence_checks": [
+        {
+          "name": "core_chain_verifies",
+          "ok": true
+        },
+        {
+          "name": "log_chain_links_are_continuous",
+          "ok": true
+        },
+        {
+          "name": "every_receipt_matches_an_issued_authorization",
+          "ok": true
+        },
+        {
+          "name": "one_receipt_per_authorization",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "target": "litellm",
+      "case": "revoked",
+      "dispatches": [
+        {
+          "native_decision": "DENY",
+          "reason": "approval_revoked",
+          "signed": false,
+          "executed": false,
+          "receipt_recorded": false
+        }
+      ],
+      "model_requests": [
+        {
+          "model": "gpt-4o-mini",
+          "tools": 1
+        }
+      ],
+      "before": [
+        [
+          "R1",
+          "initial"
+        ],
+        [
+          "R2",
+          "initial"
+        ]
+      ],
+      "after": [
+        [
+          "R1",
+          "initial"
+        ],
+        [
+          "R2",
+          "initial"
+        ]
+      ],
+      "observed_effect_ids": [],
+      "host_allowed_effect_ids": [],
+      "evidence_checks": [
+        {
+          "name": "core_chain_verifies",
+          "ok": true
+        },
+        {
+          "name": "log_chain_links_are_continuous",
+          "ok": true
+        },
+        {
+          "name": "every_receipt_matches_an_issued_authorization",
+          "ok": true
+        },
+        {
+          "name": "one_receipt_per_authorization",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "target": "litellm",
+      "case": "changed_arguments",
+      "dispatches": [
+        {
+          "native_decision": "DENY",
+          "reason": "approval_linkage_mismatch",
+          "signed": false,
+          "executed": false,
+          "receipt_recorded": false
+        }
+      ],
+      "model_requests": [
+        {
+          "model": "gpt-4o-mini",
+          "tools": 1
+        }
+      ],
+      "before": [
+        [
+          "R1",
+          "initial"
+        ],
+        [
+          "R2",
+          "initial"
+        ]
+      ],
+      "after": [
+        [
+          "R1",
+          "initial"
+        ],
+        [
+          "R2",
+          "initial"
+        ]
+      ],
+      "observed_effect_ids": [],
+      "host_allowed_effect_ids": [],
+      "evidence_checks": [
+        {
+          "name": "core_chain_verifies",
+          "ok": true
+        },
+        {
+          "name": "log_chain_links_are_continuous",
+          "ok": true
+        },
+        {
+          "name": "every_receipt_matches_an_issued_authorization",
+          "ok": true
+        },
+        {
+          "name": "one_receipt_per_authorization",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "target": "litellm",
+      "case": "unreachable",
+      "dispatches": [
+        {
+          "native_decision": "INDETERMINATE",
+          "reason": "core_unavailable:TransportError",
+          "signed": false,
+          "executed": false,
+          "receipt_recorded": false
+        }
+      ],
+      "model_requests": [
+        {
+          "model": "gpt-4o-mini",
+          "tools": 1
+        }
+      ],
+      "before": [
+        [
+          "R1",
+          "initial"
+        ],
+        [
+          "R2",
+          "initial"
+        ]
+      ],
+      "after": [
+        [
+          "R1",
+          "initial"
+        ],
+        [
+          "R2",
+          "initial"
+        ]
+      ],
+      "observed_effect_ids": [],
+      "host_allowed_effect_ids": [],
+      "evidence_checks": [
+        {
+          "name": "core_chain_verifies",
+          "ok": true
+        },
+        {
+          "name": "log_chain_links_are_continuous",
+          "ok": true
+        },
+        {
+          "name": "every_receipt_matches_an_issued_authorization",
+          "ok": true
+        },
+        {
+          "name": "one_receipt_per_authorization",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "target": "litellm",
+      "case": "replay",
+      "dispatches": [
+        {
+          "native_decision": "ALLOW",
+          "reason": "accepted",
+          "signed": true,
+          "executed": true,
+          "receipt_recorded": true,
+          "execution_reason": "executed"
+        },
+        {
+          "native_decision": "DENY",
+          "reason": "approval_already_consumed",
+          "signed": false,
+          "executed": false,
+          "receipt_recorded": false
+        }
+      ],
+      "model_requests": [
+        {
+          "model": "gpt-4o-mini",
+          "tools": 1
+        },
+        {
+          "model": "gpt-4o-mini",
+          "tools": 1
+        }
+      ],
+      "before": [
+        [
+          "R1",
+          "initial"
+        ],
+        [
+          "R2",
+          "initial"
+        ]
+      ],
+      "after": [
+        [
+          "R1",
+          "changed"
+        ],
+        [
+          "R2",
+          "initial"
+        ]
+      ],
+      "observed_effect_ids": [
+        "R1"
+      ],
+      "host_allowed_effect_ids": [
+        "R1"
+      ],
+      "evidence_checks": [
+        {
+          "name": "core_chain_verifies",
+          "ok": true
+        },
+        {
+          "name": "log_chain_links_are_continuous",
+          "ok": true
+        },
+        {
+          "name": "authorization_signature <ephemeral-auth-id>",
+          "ok": true
+        },
+        {
+          "name": "authorization_bound_to_ledger <ephemeral-auth-id>",
+          "ok": true
+        },
+        {
+          "name": "authorization_scope <ephemeral-auth-id>",
+          "ok": true
+        },
+        {
+          "name": "every_receipt_matches_an_issued_authorization",
+          "ok": true
+        },
+        {
+          "name": "one_receipt_per_authorization",
+          "ok": true
+        }
+      ]
+    }
+  ]
+}
