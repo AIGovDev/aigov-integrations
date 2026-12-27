@@ -1,0 +1,128 @@
+name: Integration integrity (static)
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static:
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # For PRs, run reviewed scripts from the trusted base, not PR scripts.
+      - name: Checkout trusted verifier
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.sha }}
+          path: trusted
+          persist-credentials: false
+      - name: Checkout candidate data
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: candidate
+          persist-credentials: false
+      - name: First-install static bootstrap (no candidate execution)
+        working-directory: trusted
+        run: |
+          set -eu
+          if [ -f integration_integrity.py ]; then
+            echo "Reviewed verifier already present; bootstrap not needed."
+            exit 0
+          fi
+          python3 -B - <<'PY'
+          # Inline, standard-library-only bootstrap for the initial CI PR.
+          # Candidate files are data; never import/run proposed code or archives.
+          import ast, hashlib, json, pathlib, re, subprocess
+          base=pathlib.Path.cwd()
+          candidate=(base/"../candidate").resolve()
+          allowed={"README.md","MANIFEST.sha256","PENDING-INTEGRATIONS.md",
+                   "pending-integrations.json","integration_integrity.py",
+                   "test_integration_integrity.py",".github/workflows/integration-integrity.yml"}
+          def require(condition, label):
+              if not condition: raise SystemExit(label)
+          def safe_read(root, name):
+              require(isinstance(name,str) and not name.startswith("/") and "\\" not in name
+                      and ":" not in name and all(ord(c)>=32 for c in name)
+                      and all(p not in ("",".","..") for p in name.split("/")), "unsafe path")
+              p=root
+              for part in name.split("/"):
+                  p=p/part
+                  require(not p.is_symlink(),"symlink in repository path")
+              require(p.is_file() and p.stat().st_size<=2_000_000,"missing or oversized file")
+              return p.read_bytes()
+          def tracked(root):
+              out=subprocess.check_output(["git","-C",str(root),"ls-files","-z"])
+              return set(x.decode() for x in out.split(b"\x00") if x)
+          base_paths=tracked(base)
+          candidate_paths=tracked(candidate)
+          require(not base_paths-candidate_paths and candidate_paths-base_paths <= allowed,
+                  "first install contains unexpected additions or removals")
+          for name in sorted(base_paths-allowed):
+              require(safe_read(base,name)==safe_read(candidate,name),
+                      "first install changes previously tracked file: "+name)
+          manifest={}
+          for line in safe_read(candidate,"MANIFEST.sha256").decode().splitlines():
+              m=re.fullmatch(r"([0-9a-f]{64})  (?:\./)?(.+)",line)
+              require(m and m[2] not in manifest,"invalid or duplicate manifest line")
+              manifest[m[2]]=m[1]
+              require(hashlib.sha256(safe_read(candidate,m[2])).hexdigest()==m[1],"checksum mismatch")
+          require(allowed-{"MANIFEST.sha256"} <= set(manifest),"bootstrap files absent from manifest")
+          base_manifest={re.fullmatch(r"([0-9a-f]{64})  (?:\./)?(.+)",line)[2] for line in safe_read(base,"MANIFEST.sha256").decode().splitlines()}
+          require(base_manifest <= set(manifest) <= candidate_paths-{"MANIFEST.sha256"}, "incorrect first-install manifest coverage")
+          for name in ("integration_integrity.py","test_integration_integrity.py"):
+              ast.parse(safe_read(candidate,name),filename=name)
+          data=json.loads(safe_read(candidate,"pending-integrations.json"))
+          repo="https://github.com/AIGovDev/aigov-integrations"
+          require(data.get("schema_version")=="pending-v1" and data.get("repository")==repo,
+                  "unexpected catalog identity")
+          rendered=safe_read(candidate,"PENDING-INTEGRATIONS.md").decode()
+          require(len(data["entries"])==13 and [r["number"] for r in data["entries"]]==list(range(1,14)),
+                  "incomplete initial snapshot")
+          seen=set()
+          for row in data["entries"]:
+              require(row["url"]==repo+"/pull/"+str(row["number"]) and row["url"] in rendered,
+                      "invalid or absent PR link")
+              require(row["status"] in ("open_unmerged","draft_unmerged") and row["production_tested"] is False
+                      and row["independent_evaluation"] is False,"unsupported status or claim")
+              require(all(re.fullmatch(r"[a-f0-9]{40}",row[k]) for k in ("head_sha","base_sha")),
+                      "missing exact commit pin")
+              for f in row["files"]:
+                  n=f["path"]
+                  require(isinstance(n,str) and not n.startswith("/") and "\\" not in n and ":" not in n
+                          and all(p not in ("",".","..") for p in n.split("/"))
+                          and n not in seen,"invalid or duplicate file path")
+                  seen.add(n)
+                  require(re.fullmatch(r"[a-f0-9]{40}",f["git_blob"]) and re.fullmatch(r"[a-f0-9]{64}",f["sha256"]),
+                          "invalid exact file pin")
+          print("Initial PR static bootstrap passed:",len(seen),"pinned paths; no candidate code executed.")
+          PY
+          # Original base code checks original archives, whose candidate bytes matched above.
+          python3 -B catalog.py validate
+      - name: Verify static data with reviewed verifier
+        working-directory: trusted
+        run: |
+          set -eu
+          if [ ! -f integration_integrity.py ]; then
+            echo "Bootstrap passed; verified code and regression tests can execute after reviewed merge."
+            exit 0
+          fi
+          cmp compatibility.json ../candidate/compatibility.json
+          python3 -B integration_integrity.py --root ../candidate
+          python3 -B integration_integrity.py --root ../candidate --catalog ../candidate/pending-integrations.json
+          python3 -B -m unittest -v test_integration_integrity.py
+          python3 -B - <<'PY'
+          import json, pathlib, catalog, integration_integrity
+          catalog.ROOT=pathlib.Path("../candidate").resolve()
+          print("Legacy catalog metadata entries validated:",catalog.validate(json.loads(integration_integrity.read_file(pathlib.Path.cwd(), "compatibility.json"))))
+          PY
+      - name: Verify generated pending index with reviewed renderer
+        working-directory: trusted
+        run: |
+          if [ -f integration_integrity.py ]; then
+            python3 -B integration_integrity.py --catalog ../candidate/pending-integrations.json --render | diff -u ../candidate/PENDING-INTEGRATIONS.md -
+          fi
