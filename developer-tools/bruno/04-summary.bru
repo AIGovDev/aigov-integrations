@@ -1,0 +1,20 @@
+meta {
+  name: Recorded verdict
+  type: http
+  seq: 4
+}
+get {
+  url: {{base_url}}/compliance-summary/{{run_id}}
+  body: none
+  auth: bearer
+}
+auth:bearer {
+  token: {{api_key}}
+}
+tests {
+  test("Core contract", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().ok).to.equal(true);
+    expect(res.getBody().verdict).to.equal(bru.getEnvVar("expected_verdict"));
+  });
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Audit export
+  type: http
+  seq: 5
+}
+get {
+  url: {{base_url}}/api/export/{{run_id}}
+  body: none
+  auth: bearer
+}
+auth:bearer {
+  token: {{api_key}}
+}
+tests {
+  test("Core contract", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().ok).to.equal(true);
+    expect(res.getBody().schema_version).to.equal("aigov.audit_export.v1");
+    expect(res.getBody().run.run_id).to.equal(bru.getEnvVar("run_id"));
+  });
+}
