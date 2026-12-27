@@ -87,10 +87,13 @@ jobs:
           for row in data["entries"]:
               require(row["url"]==repo+"/pull/"+str(row["number"]) and row["url"] in rendered,
                       "invalid or absent PR link")
-              require(row["status"] in ("open_unmerged","draft_unmerged") and row["production_tested"] is False
+              require(row["status"] in ("merged","open_unmerged","draft_unmerged") and row["production_tested"] is False
                       and row["independent_evaluation"] is False,"unsupported status or claim")
               require(all(re.fullmatch(r"[a-f0-9]{40}",row[k]) for k in ("head_sha","base_sha")),
                       "missing exact commit pin")
+              require((row["status"]=="merged" and isinstance(row["merge_commit_sha"],str)
+                       and re.fullmatch(r"[a-f0-9]{40}",row["merge_commit_sha"]))
+                      or (row["status"]!="merged" and row["merge_commit_sha"] is None), "invalid merge pin")
               for f in row["files"]:
                   n=f["path"]
                   require(isinstance(n,str) and not n.startswith("/") and "\\" not in n and ":" not in n
@@ -99,6 +102,11 @@ jobs:
                   seen.add(n)
                   require(re.fullmatch(r"[a-f0-9]{40}",f["git_blob"]) and re.fullmatch(r"[a-f0-9]{64}",f["sha256"]),
                           "invalid exact file pin")
+                  if row["status"]=="merged" and n not in ("README.md","MANIFEST.sha256"):
+                      blob=safe_read(candidate,n)
+                      require(hashlib.sha256(blob).hexdigest()==f["sha256"]
+                              and hashlib.sha1(b"blob "+str(len(blob)).encode()+b"\x00"+blob).hexdigest()==f["git_blob"],
+                              "merged payload pin mismatch: "+n)
           print("Initial PR static bootstrap passed:",len(seen),"pinned paths; no candidate code executed.")
           PY
           # Original base code checks original archives, whose candidate bytes matched above.
