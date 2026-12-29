@@ -1,0 +1,12 @@
+{
+  "note": "Disposable synthetic state for independent readback; not a production store.",
+  "records": [
+    {
+      "action": "create_synthetic_record",
+      "bound_payload_sha256": "2ce47baaed50bf74ec19a4529890fc9c08970b603956037bcaf47d82b272dc2a",
+      "record_id": "synthetic-record-001",
+      "value": "approved synthetic payload bytes"
+    }
+  ],
+  "schema": "cg-poi-synthetic-state/0.1"
+}
