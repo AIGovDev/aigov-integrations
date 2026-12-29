@@ -1,0 +1,23 @@
+{
+  "authorization_file": null,
+  "description": "Evidence bytes differ from the enrolled digest and AIGov context is BLOCKED; authorization is missing; gate DENY; no synthetic effect.",
+  "enrolled": {
+    "aigov_verdict_context": "BLOCKED",
+    "evidence_sha256": "1dc2c4e17904b3d55d52653c96110000830c93d638ca7b6a00fd67e01c40007b",
+    "payload_sha256": "a93531b40e8f78466f7015adbeae389b540d35aaa21c2ecdd7f49711789f77fa",
+    "record_id": "synthetic-record-003"
+  },
+  "evidence_file": "evidence.json",
+  "expected": {
+    "effect_expected": false,
+    "gate_decision": "DENY",
+    "gate_reasons": [
+      "EVIDENCE_TAMPERED",
+      "AIGOV_BLOCKED",
+      "AUTHORIZATION_MISSING"
+    ],
+    "target_changed_expected": false
+  },
+  "id": "03_aigov_blocked_evidence_tampered_deny",
+  "payload_file": "payload.bin"
+}

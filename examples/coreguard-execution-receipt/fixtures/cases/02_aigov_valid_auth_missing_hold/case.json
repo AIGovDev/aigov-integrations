@@ -1,0 +1,21 @@
+{
+  "authorization_file": null,
+  "description": "AIGov context VALID but authorization is missing; gate HOLD; no auto-allow and no synthetic effect.",
+  "enrolled": {
+    "aigov_verdict_context": "VALID",
+    "evidence_sha256": "79b5f419612f88826ca0b55e361afbf53388b4a2a94454e522d3ac3b56f6d807",
+    "payload_sha256": "8280a735013414b211617fd6033527f3d52f4ffefa854190ac349d3645750869",
+    "record_id": "synthetic-record-002"
+  },
+  "evidence_file": "evidence.json",
+  "expected": {
+    "effect_expected": false,
+    "gate_decision": "HOLD",
+    "gate_reasons": [
+      "AUTHORIZATION_MISSING"
+    ],
+    "target_changed_expected": false
+  },
+  "id": "02_aigov_valid_auth_missing_hold",
+  "payload_file": "payload.bin"
+}

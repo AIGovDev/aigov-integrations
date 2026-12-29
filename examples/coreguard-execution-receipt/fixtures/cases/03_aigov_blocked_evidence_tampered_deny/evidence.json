@@ -1,0 +1,15 @@
+{
+  "aigov_verdict": "BLOCKED",
+  "aigov_verdict_reason": "EVIDENCE_DIGEST_MISMATCH",
+  "note": "Synthetic AIGov-style context only; not produced by AIGov Core runtime.",
+  "record": {
+    "action": "create_synthetic_record",
+    "reason": "EVIDENCE_DIGEST_MISMATCH",
+    "record_id": "synthetic-record-003",
+    "subject": "synthetic-demo",
+    "value": "tampered-synthetic-value"
+  },
+  "run_id": "synthetic-run-003",
+  "schema": "aigov-synthetic-context/0.1",
+  "tamper_note": "This byte differs from the enrolled evidence digest."
+}
