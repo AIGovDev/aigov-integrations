@@ -1,0 +1,20 @@
+# Linux host networking is used so Kong can reach the loopback-only demo bridge.
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.4.0
+    command: ["start-dev", "--import-realm"]
+    ports: ["127.0.0.1:8080:8080"]
+    volumes: ["./realm.json:/opt/keycloak/data/import/realm.json:ro"]
+  kong:
+    image: kong:3.9.1
+    network_mode: host
+    environment:
+      KONG_DATABASE: "off"
+      KONG_PLUGINS: "bundled,aigov-execute"
+      KONG_DECLARATIVE_CONFIG: /config/kong.yaml
+      KONG_PROXY_LISTEN: "127.0.0.1:8000"
+      KONG_ADMIN_LISTEN: "off"
+    volumes:
+      - "./handler.lua:/usr/local/share/lua/5.1/kong/plugins/aigov-execute/handler.lua:ro"
+      - "./schema.lua:/usr/local/share/lua/5.1/kong/plugins/aigov-execute/schema.lua:ro"
+      - "./.local/kong.yaml:/config/kong.yaml:ro"

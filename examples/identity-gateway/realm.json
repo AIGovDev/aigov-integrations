@@ -1,0 +1,49 @@
+{
+  "realm": "aigov-demo",
+  "enabled": true,
+  "clients": [
+    {
+      "clientId": "aigov-demo-client",
+      "enabled": true,
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": false,
+      "protocolMappers": [
+        {
+          "name": "gateway-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "aigov-gateway",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "alice",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "local-demo-only",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "reviewer",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "local-review-only",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}
