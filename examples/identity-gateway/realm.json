@@ -25,6 +25,9 @@
   "users": [
     {
       "username": "alice",
+      "firstName": "Demo",
+      "lastName": "Alice",
+      "email": "alice@example.test",
       "enabled": true,
       "credentials": [
         {
@@ -36,6 +39,9 @@
     },
     {
       "username": "reviewer",
+      "firstName": "Demo",
+      "lastName": "Reviewer",
+      "email": "reviewer@example.test",
       "enabled": true,
       "credentials": [
         {
