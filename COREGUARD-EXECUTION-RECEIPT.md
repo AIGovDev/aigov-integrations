@@ -13,7 +13,7 @@ The bundle lives in [examples/coreguard-execution-receipt/](examples/coreguard-e
 - `gate.py` — fail-closed synthetic gate and demo-signed receipt.
 - `executor.py` — synthetic executor that applies the exact payload only on a valid `ALLOW` receipt.
 - `readback.py` — separate readback that reads only the state file and baseline; no receipt input.
-- `run_poi.py`, `verify_poi.py`, `make_fixtures.py`, `test_poi.py` — runner, offline verifier, deterministic fixture builder and 15 tests.
+- `run_poi.py`, `verify_poi.py`, `make_fixtures.py`, `test_poi.py` — runner, offline verifier, deterministic fixture builder and 18 tests.
 - `fixtures/`, `out/results.json`, `out/state/` — fixtures and recorded three-case outputs.
 - `PINNED-SOURCES.json`, `README.md`, `VALIDATION.txt`, `MANIFEST.sha256`.
 
@@ -48,7 +48,7 @@ Expected results:
 
 - `run_poi.py`: `scenarios=3 receipts=3 observed_effects=1 all_expected=true`.
 - `verify_poi.py`: `manifest=25/25 files; fixtures_reproduced=11/11; receipts=3/3; readbacks=3/3; scenarios=3/3; all_expected=true`. It exits non-zero on any mismatch.
-- `test_poi.py`: 15 tests pass, including negative controls for tampered receipt, payload, unsigned authorization edits, AIGov block with valid authorization, state-file tampering, results tampering and manifest mismatch, plus deterministic rerun and fixture reproduction.
+- `test_poi.py`: 18 tests pass, including negative controls for malformed demo signatures (non-ASCII and non-canonical hex), tampered receipt, payload, unsigned authorization edits, AIGov block with valid authorization, state-file tampering, results tampering and manifest mismatch, plus deterministic rerun and fixture reproduction.
 - `sha256sum -c MANIFEST.sha256`: all listed files pass.
 
 ## Receipt vs observed side effect
@@ -59,7 +59,7 @@ For case 01 the receipt proves only the gate decision and byte binding. The obse
 
 ## Distinctions and limits
 
-- The demo authorization and receipt use HMAC-SHA256 with a key published in `gate.py`. It is not secret, rotatable, revocable or a production trust anchor.
+- The demo authorization and receipt use HMAC-SHA256 with a key published in `gate.py`. It is not secret, rotatable, revocable or a production trust anchor. Both signature fields are validated as exactly 64 lowercase hexadecimal characters before comparison; malformed values fail closed without raising.
 - A receipt does not prove real-world execution, an external business outcome, production safety, legal or regulatory compliance, or that AIGov Core approved anything.
 - The observed effect is a readback of a local disposable JSON file, not a production observation or customer result.
 - The bundle does not modify AIGov Core runtime, policy, ledger, tenant isolation or verdict semantics. The gate stays external.

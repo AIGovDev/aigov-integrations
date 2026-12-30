@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 import json
+import re
 from pathlib import Path
 
 GATE_VERSION = "cg-poi-gate/0.1"
@@ -17,6 +18,7 @@ RECEIPT_SCHEMA = "cg-poi-receipt/0.1"
 AUTH_SCHEMA = "cg-poi-demo-authorization/0.1"
 DEMO_KEY_ID = "demo-hmac-key-2026"
 DEMO_HMAC_KEY = b"SYNTHETIC-DEMO-HMAC-KEY-NOT-A-TRUST-ANCHOR-2026"
+DEMO_HMAC_HEX = re.compile(r"[0-9a-f]{64}")
 SCOPE_LIMIT = "SYNTHETIC_DEMO_ONLY"
 ALLOW_REASON = "INDEPENDENTLY_AUTHORIZED"
 PROVES = "gate decision and byte binding only; not execution and not an observed side effect"
@@ -33,6 +35,18 @@ def canonical_json(value: object) -> bytes:
 
 def demo_hmac_hex(data: bytes) -> str:
     return hmac.new(DEMO_HMAC_KEY, data, hashlib.sha256).hexdigest()
+
+
+def is_canonical_demo_hmac_hex(value: object) -> bool:
+    """A demo HMAC signature is exactly 64 lowercase hexadecimal characters."""
+    return isinstance(value, str) and DEMO_HMAC_HEX.fullmatch(value) is not None
+
+
+def demo_hmac_matches(signature: object, data: bytes) -> bool:
+    """Validate signature shape before constant-time comparison."""
+    if not is_canonical_demo_hmac_hex(signature):
+        return False
+    return hmac.compare_digest(signature, demo_hmac_hex(data))
 
 
 def sign_authorization(body: dict) -> dict:
@@ -66,7 +80,7 @@ def verify_receipt(receipt: object) -> list[str]:
         errors.append("scope limit mismatch")
     signature = receipt.get("receipt_hmac_sha256")
     body = {key: value for key, value in receipt.items() if key != "receipt_hmac_sha256"}
-    if not isinstance(signature, str) or not hmac.compare_digest(signature, demo_hmac_hex(canonical_json(body))):
+    if not demo_hmac_matches(signature, canonical_json(body)):
         errors.append("receipt demo HMAC mismatch")
     body_without_id = {key: value for key, value in body.items() if key != "receipt_id"}
     expected_id = "demo-receipt-" + sha256_hex(canonical_json(body_without_id))[:16]
@@ -123,7 +137,7 @@ def evaluate_case(case_dir: Path) -> dict:
         ):
             signature = authorization.get("demo_hmac_sha256")
             body = {key: value for key, value in authorization.items() if key != "demo_hmac_sha256"}
-            if isinstance(signature, str) and hmac.compare_digest(signature, demo_hmac_hex(canonical_json(body))):
+            if demo_hmac_matches(signature, canonical_json(body)):
                 authenticated = True
             else:
                 deny.append("AUTHORIZATION_SIGNATURE_INVALID")

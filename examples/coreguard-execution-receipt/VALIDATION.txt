@@ -1,4 +1,4 @@
-Reference validation record — 2026-12-29
+Reference validation record — 2026-12-30 (initial record 2026-12-29)
 
 Environment: Linux, Python 3.12.3, standard library only. No network, runtime service, database, package install, real credential or production key.
 Location: examples/coreguard-execution-receipt (same files in the standalone archive, plus LICENSE-CODE and LICENSE-SCOPE.md).
@@ -13,13 +13,15 @@ Commands actually run from this directory:
   -> - 03_aigov_blocked_evidence_tampered_deny: gate=DENY reasons=EVIDENCE_TAMPERED,AIGOV_BLOCKED,AUTHORIZATION_MISSING observed_effect=false expected_ok=true
 - python3 -B verify_poi.py
   -> verify_poi: manifest=25/25 files; fixtures_reproduced=11/11; receipts=3/3; readbacks=3/3; scenarios=3/3; all_expected=true
-  -> Extracted standalone archive adds LICENSE-CODE and LICENSE-SCOPE.md: manifest=27/27 files; same decisions and 15 tests pass.
+  -> Extracted standalone archive adds LICENSE-CODE and LICENSE-SCOPE.md: manifest=27/27 files; same decisions and 18 tests pass.
 - python3 -B -m unittest -v test_poi.py
-  -> Ran 15 tests in 0.172s; OK
+  -> Ran 18 tests; OK (15 original + non-ASCII/malformed authorization signature, receipt signature and malformed-state regressions)
 - python3 -B readback.py out/state/01_aigov_valid_auth_valid_allow.json synthetic-record-001
   -> effect_present=true; reads_gate_receipt=false; observed_record_ids=["synthetic-record-001"]; target_changed_from_baseline=true
 - sha256sum -c MANIFEST.sha256
   -> all listed files OK (the standalone archive manifest also covers LICENSE-CODE and LICENSE-SCOPE.md)
+
+Follow-up 2026-12-30 (review): demo HMAC signatures are validated as exactly 64 lowercase hex characters before comparison in gate.py and verify_poi.py. Malformed values (including non-ASCII 'é' * 64) fail closed with DENY / INVALID_RECEIPT and no TypeError. verify_poi.py also reports a malformed target state or payload file as a verifier error instead of raising.
 
 Boundaries:
 - Synthetic local reference only; not independently evaluated.

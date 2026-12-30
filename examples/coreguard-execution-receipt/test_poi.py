@@ -136,6 +136,106 @@ class ReferenceBundleTests(unittest.TestCase):
             self.assertEqual(receipt["reasons"], ["AUTHORIZATION_SIGNATURE_INVALID"])
             self.assertFalse(receipt["authorization_verified"])
 
+    def test_non_ascii_authorization_signature_denies_without_exception(self):
+        malformed_signatures = (
+            "é" * 64,
+            "A" * 64,
+            "0" * 63,
+            "0" * 65,
+            "g" * 64,
+            " " + "0" * 64,
+        )
+        for malformed in malformed_signatures:
+            with self.subTest(signature=repr(malformed[:8])):
+                with tempfile.TemporaryDirectory() as tmp:
+                    bundle = copy_bundle(Path(tmp))
+                    case_dir = bundle / "fixtures" / "cases" / "01_aigov_valid_auth_valid_allow"
+                    auth_path = case_dir / "authorization.json"
+                    auth = json.loads(auth_path.read_text(encoding="utf-8"))
+                    auth["demo_hmac_sha256"] = malformed
+                    auth_path.write_text(
+                        json.dumps(auth, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
+                        encoding="utf-8",
+                    )
+                    receipt = gate.evaluate_case(case_dir)
+                    self.assertEqual(receipt["decision"], "DENY")
+                    self.assertEqual(receipt["reasons"], ["AUTHORIZATION_SIGNATURE_INVALID"])
+                    self.assertTrue(receipt["authorization_present"])
+                    self.assertFalse(receipt["authorization_verified"])
+                    errors, _summary = verify_poi.verify(bundle)
+                    self.assertNotEqual(errors, [])
+                    self.assertTrue(
+                        any("independently derived decision" in error for error in errors),
+                        errors,
+                    )
+
+    def test_non_ascii_receipt_signature_returns_invalid_receipt_without_exception(self):
+        results = json.loads((ROOT / "out" / "results.json").read_text(encoding="utf-8"))
+        original = results["cases"][0]["gate_receipt"]
+        payload_bytes = (
+            ROOT / "fixtures" / "cases" / "01_aigov_valid_auth_valid_allow" / "payload.bin"
+        ).read_bytes()
+        malformed_signatures = (
+            "é" * 64,
+            "A" * 64,
+            "0" * 63,
+            "0" * 65,
+            "g" * 64,
+            " " + "0" * 64,
+        )
+        for malformed in malformed_signatures:
+            with self.subTest(signature=repr(malformed[:8])):
+                tampered = dict(original)
+                tampered["receipt_hmac_sha256"] = malformed
+                errors = gate.verify_receipt(tampered)
+                self.assertEqual(errors, ["receipt demo HMAC mismatch"])
+                with tempfile.TemporaryDirectory() as tmp:
+                    state_path = Path(tmp) / "state.json"
+                    state_path.write_bytes((ROOT / "fixtures" / "initial_state.json").read_bytes())
+                    dispatch = executor.apply_if_allowed(tampered, payload_bytes, state_path)
+                    self.assertFalse(dispatch["dispatched"])
+                    self.assertEqual(dispatch["reason"], "INVALID_RECEIPT")
+                    self.assertEqual(dispatch["errors"], ["receipt demo HMAC mismatch"])
+                    self.assertEqual(
+                        state_path.read_bytes(),
+                        (ROOT / "fixtures" / "initial_state.json").read_bytes(),
+                    )
+
+        with tempfile.TemporaryDirectory() as tmp:
+            bundle = copy_bundle(Path(tmp))
+            results_path = bundle / "out" / "results.json"
+            tampered_results = json.loads(results_path.read_text(encoding="utf-8"))
+            tampered_results["cases"][0]["gate_receipt"]["receipt_hmac_sha256"] = "é" * 64
+            results_path.write_text(
+                json.dumps(tampered_results, sort_keys=True, indent=2, ensure_ascii=False) + "\n",
+                encoding="utf-8",
+            )
+            errors, _summary = verify_poi.verify(bundle)
+            self.assertNotEqual(errors, [])
+            self.assertTrue(any("receipt demo HMAC mismatch" in error for error in errors), errors)
+
+    def test_verifier_rejects_malformed_state_or_payload_without_exception(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bundle = copy_bundle(Path(tmp))
+            state_path = bundle / "out" / "state" / "01_aigov_valid_auth_valid_allow.json"
+            state_path.write_bytes(b"not json")
+            errors, _summary = verify_poi.verify(bundle)
+            self.assertNotEqual(errors, [])
+            self.assertTrue(
+                any("target state file is not valid UTF-8 JSON" in error for error in errors),
+                errors,
+            )
+        with tempfile.TemporaryDirectory() as tmp:
+            bundle = copy_bundle(Path(tmp))
+            payload_path = bundle / "fixtures" / "cases" / "01_aigov_valid_auth_valid_allow" / "payload.bin"
+            payload_path.write_bytes(b"[]\n")
+            errors, _summary = verify_poi.verify(bundle)
+            self.assertNotEqual(errors, [])
+            self.assertTrue(
+                any("payload is not a JSON object" in error for error in errors),
+                errors,
+            )
+
     def test_aigov_blocked_denies_even_with_valid_authorization(self):
         with tempfile.TemporaryDirectory() as tmp:
             bundle = copy_bundle(Path(tmp))

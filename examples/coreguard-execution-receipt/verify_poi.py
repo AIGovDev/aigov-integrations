@@ -34,6 +34,21 @@ def _hmac(data: bytes) -> str:
     return hmac.new(DEMO_HMAC_KEY, data, hashlib.sha256).hexdigest()
 
 
+_HMAC_HEX = re.compile(r"[0-9a-f]{64}")
+
+
+def _is_canonical_hmac_hex(value: object) -> bool:
+    """A demo HMAC signature is exactly 64 lowercase hexadecimal characters."""
+    return isinstance(value, str) and _HMAC_HEX.fullmatch(value) is not None
+
+
+def _hmac_matches(signature: object, data: bytes) -> bool:
+    """Validate signature shape before constant-time comparison."""
+    if not _is_canonical_hmac_hex(signature):
+        return False
+    return hmac.compare_digest(signature, _hmac(data))
+
+
 def _canonical(value: object) -> bytes:
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
 
@@ -122,7 +137,7 @@ def _independent_decision(case_dir: Path, case: dict, errors: list[str], label: 
         ):
             signature = authorization.get("demo_hmac_sha256")
             body = {key: value for key, value in authorization.items() if key != "demo_hmac_sha256"}
-            if isinstance(signature, str) and hmac.compare_digest(signature, _hmac(_canonical(body))):
+            if _hmac_matches(signature, _canonical(body)):
                 authenticated = True
             else:
                 deny.append("AUTHORIZATION_SIGNATURE_INVALID")
@@ -204,7 +219,7 @@ def _verify_receipt(receipt: object, derived: dict, label: str, errors: list[str
         errors.append(f"{label}: receipt scope/limits mismatch")
     body_no_sig = {key: value for key, value in receipt.items() if key != "receipt_hmac_sha256"}
     signature = receipt.get("receipt_hmac_sha256")
-    if not isinstance(signature, str) or not hmac.compare_digest(signature, _hmac(_canonical(body_no_sig))):
+    if not _hmac_matches(signature, _canonical(body_no_sig)):
         errors.append(f"{label}: receipt demo HMAC mismatch")
     body_no_id = {key: value for key, value in body_no_sig.items() if key != "receipt_id"}
     expected_id = "demo-receipt-" + _sha256(_canonical(body_no_id))[:16]
@@ -239,7 +254,11 @@ def _verify_readback(root: Path, case: dict, derived: dict, recorded: dict, labe
         return
     state_bytes = state_path.read_bytes()
     baseline_bytes = baseline_path.read_bytes()
-    state = json.loads(state_bytes.decode("utf-8"))
+    try:
+        state = json.loads(state_bytes.decode("utf-8"))
+    except (ValueError, UnicodeDecodeError):
+        errors.append(f"{label}: target state file is not valid UTF-8 JSON")
+        return
     records = state.get("records", []) if isinstance(state, dict) else []
     if not isinstance(records, list):
         records = []
@@ -277,8 +296,15 @@ def _verify_readback(root: Path, case: dict, derived: dict, recorded: dict, labe
         if dispatch.get("dispatched") != expected["effect_expected"]:
             errors.append(f"{label}: executor dispatch differs from expected")
         if effect_present:
-            payload = json.loads(derived["payload_bytes"].decode("utf-8"))
-            matching = [record for record in records if isinstance(record, dict) and record.get("record_id") == payload["record_id"]]
+            try:
+                payload = json.loads(derived["payload_bytes"].decode("utf-8"))
+            except (ValueError, UnicodeDecodeError):
+                errors.append(f"{label}: payload is not valid UTF-8 JSON for effect verification")
+                return
+            if not isinstance(payload, dict):
+                errors.append(f"{label}: payload is not a JSON object for effect verification")
+                return
+            matching = [record for record in records if isinstance(record, dict) and record.get("record_id") == payload.get("record_id")]
             if len(matching) != 1:
                 errors.append(f"{label}: observed effect record is missing or duplicated")
             else:

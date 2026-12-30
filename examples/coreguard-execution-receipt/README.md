@@ -64,13 +64,15 @@ The observed-effect field is also synthetic: it is a readback of a local disposa
 
 `gate.py` publishes a fixed demo HMAC key and key ID. The demo authorization and receipt signatures are HMAC-SHA256 with that key. This is suitable only for transparent, offline demonstration of byte binding and tamper detection. It is not a secret, not a hardware or HSM key, not key rotation or revocation, and not a production trust anchor. A real deployment needs a proper trust store and key lifecycle.
 
+Both demo HMAC fields are validated as exactly 64 lowercase hexadecimal characters before the constant-time comparison. Non-ASCII text, uppercase hex, wrong length, non-hex characters or surrounding whitespace fail closed as `AUTHORIZATION_SIGNATURE_INVALID` / `INVALID_RECEIPT` rather than raising an exception.
+
 ## Fixture notes
 
 - Case 01 has a demo-signed authorization that binds the exact `payload.bin` digest and evidence digest. The gate returns `ALLOW`, the synthetic executor writes one record, and `readback.py` observes it from `out/state/01_aigov_valid_auth_valid_allow.json`.
 - Case 02 has no authorization file. The gate returns `HOLD`; the executor refuses dispatch; the state file remains equal to `fixtures/initial_state.json`.
 - Case 03 records an evidence digest at enrollment and then writes a changed evidence byte plus AIGov context `BLOCKED`. The gate reports `EVIDENCE_TAMPERED` and `AIGOV_BLOCKED`; authorization is absent, so `AUTHORIZATION_MISSING` is also reported. Decision `DENY`; no effect.
 
-`test_poi.py` adds negative controls for receipt tampering, payload tampering, unsigned authorization edits, AIGov block with valid authorization, state-file tampering, results tampering and manifest mismatch, plus deterministic rerun and fixture reproduction checks.
+`test_poi.py` adds negative controls for malformed demo signatures (non-ASCII and non-canonical hex), receipt tampering, payload tampering, unsigned authorization edits, AIGov block with valid authorization, state-file tampering, results tampering and manifest mismatch, plus deterministic rerun and fixture reproduction checks. `verify_poi.py` reports malformed state or payload files as verifier errors instead of raising.
 
 ## Scope and license
 
