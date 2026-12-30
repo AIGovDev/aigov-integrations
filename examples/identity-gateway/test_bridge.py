@@ -1,3 +1,5 @@
+import json
+from pathlib import Path
 import time
 import unittest
 from types import SimpleNamespace
@@ -103,6 +105,17 @@ class BridgeTests(unittest.TestCase):
         with self.assertRaises(jwt.PyJWTError):
             self.bridge.execute(token, "ref")
         self.assertFalse(self.core.calls)
+
+
+class RealmFixtureTests(unittest.TestCase):
+    def test_demo_users_have_required_profile_fields(self):
+        realm = json.loads(Path(__file__).with_name("realm.json").read_text(encoding="utf-8"))
+        users = {user["username"]: user for user in realm["users"]}
+        for username in ("alice", "reviewer"):
+            with self.subTest(username=username):
+                self.assertTrue(users[username]["firstName"])
+                self.assertTrue(users[username]["lastName"])
+                self.assertEqual(users[username]["email"], f"{username}@example.test")
 
 
 if __name__ == "__main__":
