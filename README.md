@@ -6,6 +6,7 @@ These examples explore a consistent engineering question: **does a permitted ope
 
 ## Where to start
 
+- [Download once and reproduce a pinned integration](DOWNLOAD-AND-REPRODUCE.md) — a public, SHA-verified Core binary/SDK snapshot for 13 additional reference families: 12 exact historical routes plus [six revalidated agent-pack variants](AGENT_RUNTIME_REVALIDATED.md).
 - [Compatibility report](COMPATIBILITY.md) — tested release/version, fixture scope, exact source revision and known gaps for each example.
 - [Bundled local examples](COMPATIBILITY.md#bundled-local-reference-examples) — each downloadable archive includes tested authored source, result summary, exact version pins, and checked manifest.
 - [Machine-readable inventory](compatibility.json) and [schema](compatibility.schema.json).
@@ -78,3 +79,7 @@ The catalog validator and renderer are offline, standard-library-only tools. The
 
 The [additional integration catalog](PENDING-INTEGRATIONS.md) records immutable source and merge snapshots for additional references, separate from the original compatibility inventory above. Merged references are part of this hub, not endorsements by upstream projects. Open and draft proposals (if present) remain separate. Check the linked PR for subsequent updates. The [machine-readable catalog](pending-integrations.json) includes exact source commit, merge commit and file hashes. The static workflow checks catalog and archive integrity; it does not rerun native integrations.
 
+
+## Data and workflow authorization references
+
+See [five scoped data and workflow examples](DATA_WORKFLOW_REFERENCES.md), including exact public Core snapshot downloads, native test evidence, limitations, code and verified archive checksums. These are AIGov-hosted references, not official upstream integrations.
