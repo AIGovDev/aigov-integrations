@@ -83,3 +83,7 @@ The [additional integration catalog](PENDING-INTEGRATIONS.md) records immutable 
 ## Data and workflow authorization references
 
 See [five scoped data and workflow examples](DATA_WORKFLOW_REFERENCES.md), including exact public Core snapshot downloads, native test evidence, limitations, code and verified archive checksums. These are AIGov-hosted references, not official upstream integrations.
+
+## Anthropic Messages reference
+
+[Download the host-side tool authorization reference](anthropic-messages-core-40d103a4.tar.gz). The archive includes a live Core validation test. Anthropic SDK transport was mocked; live Claude inference was not tested.

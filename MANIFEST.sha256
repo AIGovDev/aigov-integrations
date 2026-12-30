@@ -14,7 +14,7 @@ ddb89caaa59e2e3ea9b78ae16bfbed7d9f9d2c6dab1e4ab4f94b4fb8867aba57  ./BFCL-REFEREN
 1f2d4dedcce5dc7be3681c46bfbf634901dd9027b1e3c63a6e6cdf1be7c0f9ca  ./NOTICE.md
 94f69e5f658601a5d8efa0103eb566665d9cd1fed6b9a8b4be64aeb44d6a1b90  ./OPENHANDS-REFERENCE.md
 8ad2e0e21e828c0c02e09d169d0b4deb697e2c89f4c94175ea63441493f19721  ./PENDING-INTEGRATIONS.md
-c1faecdc2e98e1181cac504c24a8b3cfcf07cc83503959a88465df2f8446ecf6  ./README.md
+b3d1f2602848073379128d67c24573b9c3ab221b7bcbefddd9dea9359ca8efd4  ./README.md
 863cc582434e8603bf9248931a9ac6c068a59c32fecffc587f47c79d7602383c  ./STRANDS-REFERENCE.md
 dc4e920fc7a30e0ef4d2cb53e9b9cd1103278123d8fa257ebd78cc6749701544  ./agent-ref-crew-nemo-b5c898ec.tar.gz
 cf83a3f7a6c8c4b3c9b706bff225a4b4388c2d0b51d92203ceb75b1f0b11fba8  ./agent-ref-crew-nemo.tar.gz
@@ -149,3 +149,4 @@ e173be7200e7256ea9dfba4fea4985d84db3f4fe36d1fa26857b5f5a2611f289  ./examples/pos
 d3d896a547bb38b62a29f5444a9b8d5651f648dadf3c43d4f4db736e84da67cb  ./test_download_routes.py
 1c2e2bf3af65a7902ec4c2a0671e45e9bdbc2a40174ac1bd6ea6ffd06bc93873  ./test_integration_integrity.py
 6bb3e8c3f22cae5ed0edcaf4cba9cd751a2ee00d031aae77dfcc0311a0fdc1b1  ./test_revalidated_agent_pack.py
+9b6119b9dbd9ab6faa19201cae42585a0b8b87c9b0d24ae73d18c25344a0f078  ./anthropic-messages-core-40d103a4.tar.gz
