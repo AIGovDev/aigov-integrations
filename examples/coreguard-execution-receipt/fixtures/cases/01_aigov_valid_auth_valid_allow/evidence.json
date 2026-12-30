@@ -1,0 +1,13 @@
+{
+  "aigov_verdict": "VALID",
+  "aigov_verdict_reason": null,
+  "note": "Synthetic AIGov-style context only; not produced by AIGov Core runtime.",
+  "record": {
+    "action": "create_synthetic_record",
+    "record_id": "synthetic-record-001",
+    "subject": "synthetic-demo",
+    "value": "approved synthetic payload bytes"
+  },
+  "run_id": "synthetic-run-001",
+  "schema": "aigov-synthetic-context/0.1"
+}

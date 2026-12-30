@@ -1,0 +1,188 @@
+{
+  "all_expected": true,
+  "cases": [
+    {
+      "aigov_verdict_context": "VALID",
+      "expected": {
+        "effect_expected": true,
+        "gate_decision": "ALLOW",
+        "gate_reasons": [
+          "INDEPENDENTLY_AUTHORIZED"
+        ],
+        "target_changed_expected": true
+      },
+      "expected_ok": true,
+      "gate_decision": "ALLOW",
+      "gate_reasons": [
+        "INDEPENDENTLY_AUTHORIZED"
+      ],
+      "gate_receipt": {
+        "aigov_verdict_context": "VALID",
+        "authorization_id": "demo-auth-001",
+        "authorization_present": true,
+        "authorization_verified": true,
+        "binding": "demo-hmac-sha256",
+        "decision": "ALLOW",
+        "demo_key_id": "demo-hmac-key-2026",
+        "evidence_sha256": "c822f10be39c9aea5bc76e50ee80b733ed98011ace36738b41abd549ea79f6b6",
+        "gate_version": "cg-poi-gate/0.1",
+        "payload_sha256": "2ce47baaed50bf74ec19a4529890fc9c08970b603956037bcaf47d82b272dc2a",
+        "proves": "gate decision and byte binding only; not execution and not an observed side effect",
+        "reasons": [
+          "INDEPENDENTLY_AUTHORIZED"
+        ],
+        "receipt_hmac_sha256": "864e297cb0176009940b0d92e7a9cbacc2239ebb386980456278c557d9f29a03",
+        "receipt_id": "demo-receipt-b9d2c83bc7c4d200",
+        "schema": "cg-poi-receipt/0.1",
+        "scope_limit": "SYNTHETIC_DEMO_ONLY"
+      },
+      "id": "01_aigov_valid_auth_valid_allow",
+      "observed_effect": {
+        "baseline_state_file": "fixtures/initial_state.json",
+        "baseline_state_sha256": "2067ca530a1a1d5edad0041f1a213024310b0750e1337c0a5ca63552078035b6",
+        "effect_present": true,
+        "expected_record_id": "synthetic-record-001",
+        "observed_record_ids": [
+          "synthetic-record-001"
+        ],
+        "observer": "readback.py",
+        "reads_gate_receipt": false,
+        "record_count": 1,
+        "target_changed_from_baseline": true,
+        "target_state_file": "out/state/01_aigov_valid_auth_valid_allow.json",
+        "target_state_sha256": "354d35acf5c5ceb3dc8bf506d26ab234b77d8fc32395ebb6fff3d5642630489e"
+      },
+      "synthetic_executor": {
+        "dispatched": true,
+        "reason": "ALLOWED_SYNTHETIC_EFFECT_APPLIED",
+        "record_id": "synthetic-record-001"
+      }
+    },
+    {
+      "aigov_verdict_context": "VALID",
+      "expected": {
+        "effect_expected": false,
+        "gate_decision": "HOLD",
+        "gate_reasons": [
+          "AUTHORIZATION_MISSING"
+        ],
+        "target_changed_expected": false
+      },
+      "expected_ok": true,
+      "gate_decision": "HOLD",
+      "gate_reasons": [
+        "AUTHORIZATION_MISSING"
+      ],
+      "gate_receipt": {
+        "aigov_verdict_context": "VALID",
+        "authorization_id": null,
+        "authorization_present": false,
+        "authorization_verified": false,
+        "binding": "demo-hmac-sha256",
+        "decision": "HOLD",
+        "demo_key_id": "demo-hmac-key-2026",
+        "evidence_sha256": "79b5f419612f88826ca0b55e361afbf53388b4a2a94454e522d3ac3b56f6d807",
+        "gate_version": "cg-poi-gate/0.1",
+        "payload_sha256": "8280a735013414b211617fd6033527f3d52f4ffefa854190ac349d3645750869",
+        "proves": "gate decision and byte binding only; not execution and not an observed side effect",
+        "reasons": [
+          "AUTHORIZATION_MISSING"
+        ],
+        "receipt_hmac_sha256": "5339b68f660212bef32113c77d3350c3e8ab8118a02fe67c38b564eb78f8c799",
+        "receipt_id": "demo-receipt-33e79e2d150e402a",
+        "schema": "cg-poi-receipt/0.1",
+        "scope_limit": "SYNTHETIC_DEMO_ONLY"
+      },
+      "id": "02_aigov_valid_auth_missing_hold",
+      "observed_effect": {
+        "baseline_state_file": "fixtures/initial_state.json",
+        "baseline_state_sha256": "2067ca530a1a1d5edad0041f1a213024310b0750e1337c0a5ca63552078035b6",
+        "effect_present": false,
+        "expected_record_id": "synthetic-record-002",
+        "observed_record_ids": [],
+        "observer": "readback.py",
+        "reads_gate_receipt": false,
+        "record_count": 0,
+        "target_changed_from_baseline": false,
+        "target_state_file": "out/state/02_aigov_valid_auth_missing_hold.json",
+        "target_state_sha256": "2067ca530a1a1d5edad0041f1a213024310b0750e1337c0a5ca63552078035b6"
+      },
+      "synthetic_executor": {
+        "dispatched": false,
+        "reason": "GATE_DECISION_NOT_ALLOW"
+      }
+    },
+    {
+      "aigov_verdict_context": "BLOCKED",
+      "expected": {
+        "effect_expected": false,
+        "gate_decision": "DENY",
+        "gate_reasons": [
+          "EVIDENCE_TAMPERED",
+          "AIGOV_BLOCKED",
+          "AUTHORIZATION_MISSING"
+        ],
+        "target_changed_expected": false
+      },
+      "expected_ok": true,
+      "gate_decision": "DENY",
+      "gate_reasons": [
+        "EVIDENCE_TAMPERED",
+        "AIGOV_BLOCKED",
+        "AUTHORIZATION_MISSING"
+      ],
+      "gate_receipt": {
+        "aigov_verdict_context": "BLOCKED",
+        "authorization_id": null,
+        "authorization_present": false,
+        "authorization_verified": false,
+        "binding": "demo-hmac-sha256",
+        "decision": "DENY",
+        "demo_key_id": "demo-hmac-key-2026",
+        "evidence_sha256": "1b0460bb004504e9c6141af967169db89030cc7da4e1aa22f614e780dd706a5c",
+        "gate_version": "cg-poi-gate/0.1",
+        "payload_sha256": "a93531b40e8f78466f7015adbeae389b540d35aaa21c2ecdd7f49711789f77fa",
+        "proves": "gate decision and byte binding only; not execution and not an observed side effect",
+        "reasons": [
+          "EVIDENCE_TAMPERED",
+          "AIGOV_BLOCKED",
+          "AUTHORIZATION_MISSING"
+        ],
+        "receipt_hmac_sha256": "f610c0ae729d46d99423402837dd60940e0080785c07606afd247d2d69a09c4d",
+        "receipt_id": "demo-receipt-dab4a03854ccf597",
+        "schema": "cg-poi-receipt/0.1",
+        "scope_limit": "SYNTHETIC_DEMO_ONLY"
+      },
+      "id": "03_aigov_blocked_evidence_tampered_deny",
+      "observed_effect": {
+        "baseline_state_file": "fixtures/initial_state.json",
+        "baseline_state_sha256": "2067ca530a1a1d5edad0041f1a213024310b0750e1337c0a5ca63552078035b6",
+        "effect_present": false,
+        "expected_record_id": "synthetic-record-003",
+        "observed_record_ids": [],
+        "observer": "readback.py",
+        "reads_gate_receipt": false,
+        "record_count": 0,
+        "target_changed_from_baseline": false,
+        "target_state_file": "out/state/03_aigov_blocked_evidence_tampered_deny.json",
+        "target_state_sha256": "2067ca530a1a1d5edad0041f1a213024310b0750e1337c0a5ca63552078035b6"
+      },
+      "synthetic_executor": {
+        "dispatched": false,
+        "reason": "GATE_DECISION_NOT_ALLOW"
+      }
+    }
+  ],
+  "demo_key_warning": "The HMAC key is published in gate.py. It demonstrates binding and verification only; it is not production key management or a trust anchor.",
+  "observed_effects": 1,
+  "pins": {
+    "aigov_core": "a088a33dbfdc5c4125a034b6b35bd9bee056486d",
+    "coreguard": "8bd98d739f909d014850eeaf3b564c1f01188d18"
+  },
+  "receipt_proves": "gate decision and byte binding only; not execution and not an observed side effect",
+  "receipts": 3,
+  "reference": "aigov-coreguard-execution-receipt/0.1",
+  "scenarios": 3,
+  "schema": "cg-aigov-poi-results/0.1",
+  "synthetic_only": true
+}

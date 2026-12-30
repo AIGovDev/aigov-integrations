@@ -1,0 +1,9 @@
+{
+  "authorization_id": "demo-auth-001",
+  "demo_hmac_sha256": "1e689dfa8082dbfc9b6144f8239c210ad32235354af5159b3e35951638e8580e",
+  "demo_key_id": "demo-hmac-key-2026",
+  "evidence_sha256": "c822f10be39c9aea5bc76e50ee80b733ed98011ace36738b41abd549ea79f6b6",
+  "payload_sha256": "2ce47baaed50bf74ec19a4529890fc9c08970b603956037bcaf47d82b272dc2a",
+  "policy": "synthetic-demo-policy-v1",
+  "schema": "cg-poi-demo-authorization/0.1"
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "cg-poi-pinned-sources/0.1",
+  "checked_date": "2026-12-29",
+  "note": "Pinned commits are traceability context. This synthetic reference does not execute these repositories and vendors no upstream source.",
+  "pins": {
+    "coreguard": {
+      "repository": "https://github.com/coreguard-global/CoreGuard",
+      "commit": "8bd98d739f909d014850eeaf3b564c1f01188d18",
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/coreguard-global/CoreGuard/blob/8bd98d739f909d014850eeaf3b564c1f01188d18/README.md",
+          "git_blob_sha1": "1e84ff5685de6fb889e8075ce2f65db40f4027e3"
+        },
+        {
+          "path": "G092_CRYPTOGRAPHIC_EVIDENCE_SPEC.md",
+          "url": "https://github.com/coreguard-global/CoreGuard/blob/8bd98d739f909d014850eeaf3b564c1f01188d18/G092_CRYPTOGRAPHIC_EVIDENCE_SPEC.md",
+          "git_blob_sha1": "26afc27d1b0d5a062a3d20523baa13630aed2302"
+        },
+        {
+          "path": "G092_INDEPENDENT_VERIFIER_SPEC.md",
+          "url": "https://github.com/coreguard-global/CoreGuard/blob/8bd98d739f909d014850eeaf3b564c1f01188d18/G092_INDEPENDENT_VERIFIER_SPEC.md",
+          "git_blob_sha1": "0cad68ae60fb84d6a76e2f855cb923f2afb9f805"
+        },
+        {
+          "path": "packages/execution/index.js",
+          "url": "https://github.com/coreguard-global/CoreGuard/blob/8bd98d739f909d014850eeaf3b564c1f01188d18/packages/execution/index.js",
+          "git_blob_sha1": "17499f928dbdd3e4bff06cfea52a21598b72acee"
+        }
+      ]
+    },
+    "aigov_core": {
+      "repository": "https://github.com/AIGovDev/aigov-core",
+      "commit": "a088a33dbfdc5c4125a034b6b35bd9bee056486d",
+      "files": [
+        {
+          "path": "examples/signed-audit-export-bundle/README.md",
+          "url": "https://github.com/AIGovDev/aigov-core/blob/a088a33dbfdc5c4125a034b6b35bd9bee056486d/examples/signed-audit-export-bundle/README.md",
+          "git_blob_sha1": "551e36626802fa4609fcf16808469d514c96d7df"
+        },
+        {
+          "path": "examples/action-effect-verification/README.md",
+          "url": "https://github.com/AIGovDev/aigov-core/blob/a088a33dbfdc5c4125a034b6b35bd9bee056486d/examples/action-effect-verification/README.md",
+          "git_blob_sha1": "449831f12dc80b42b1d7fa7aae006149f8ab3216"
+        }
+      ]
+    }
+  }
+}

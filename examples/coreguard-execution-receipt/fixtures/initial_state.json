@@ -1,0 +1,5 @@
+{
+  "note": "Disposable synthetic state for independent readback; not a production store.",
+  "records": [],
+  "schema": "cg-poi-synthetic-state/0.1"
+}

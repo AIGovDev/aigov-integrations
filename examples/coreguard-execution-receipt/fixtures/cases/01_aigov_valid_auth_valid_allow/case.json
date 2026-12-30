@@ -1,0 +1,21 @@
+{
+  "authorization_file": "authorization.json",
+  "description": "AIGov context VALID and a valid demo authorization bound to the exact bytes; gate ALLOW; one synthetic effect is observed by readback.",
+  "enrolled": {
+    "aigov_verdict_context": "VALID",
+    "evidence_sha256": "c822f10be39c9aea5bc76e50ee80b733ed98011ace36738b41abd549ea79f6b6",
+    "payload_sha256": "2ce47baaed50bf74ec19a4529890fc9c08970b603956037bcaf47d82b272dc2a",
+    "record_id": "synthetic-record-001"
+  },
+  "evidence_file": "evidence.json",
+  "expected": {
+    "effect_expected": true,
+    "gate_decision": "ALLOW",
+    "gate_reasons": [
+      "INDEPENDENTLY_AUTHORIZED"
+    ],
+    "target_changed_expected": true
+  },
+  "id": "01_aigov_valid_auth_valid_allow",
+  "payload_file": "payload.bin"
+}
