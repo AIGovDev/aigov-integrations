@@ -13,6 +13,7 @@ These examples explore a consistent engineering question: **does a permitted ope
 - [CoreGuard execution-receipt reference](COREGUARD-EXECUTION-RECEIPT.md) — synthetic offline bundle that keeps gate receipt, AIGov-style context and independently observed synthetic effect separate.
 - [Reproduction case study: data-to-inference evidence boundaries](ML-LIFECYCLE.md) — four independently tested references and a separate newly verified combined local workflow; no production or cluster claim.
 - [Agent ecosystem runtime references](AGENT_RUNTIME_REFERENCES.md) — 11 new locally tested execution-boundary examples and two SDK-only observability references; not official upstream integrations.
+- [Microsoft Agent Framework Python tool reference](MICROSOFT-AGENT-FRAMEWORK-REFERENCE.md) — a focused reader-facing reproduction guide for the existing pinned SDK tool pack.
 - [AIGov Core native authorization integration guide](https://github.com/AIGovDev/aigov-core/blob/296fc39571f77113e5ef5fee9c41a51b729d9056/examples/agent-reference/INTEGRATION.md).
 
 <!-- integration-checklist:start -->
